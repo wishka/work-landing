@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты — Андрей Канцев</title>
+  <meta name="description" content="Проекты Андрея Канцева: AI-платформа финансовой аналитики, антифрод банка, эскроу-платежи, хранилище на Snowflake.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">kancev<span>.</span>data</a>
+      <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <ul class="nav">
+        <li><a href="index.html">О себе</a></li>
+        <li><a href="projects.html">Проекты</a></li>
+        <li><a href="demo.html">Демо</a></li>
+        <li><a href="pricing.html">Цены</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:24px">
+      <div class="wrap">
+        <p class="eyebrow">Проекты</p>
+        <h1>Продакшн, а не <em>пет-проекты</em></h1>
+        <p class="lead">Платформы, которые работают с реальными деньгами и чувствительными данными клиентов. Названия заказчиков скрыты по NDA.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="wrap">
+        <div class="filters">
+          <button class="filter active" data-filter="all">все</button>
+          <button class="filter" data-filter="ai">ai / llm</button>
+          <button class="filter" data-filter="dwh">dwh</button>
+          <button class="filter" data-filter="streaming">стриминг</button>
+          <button class="filter" data-filter="backend">бэкенд</button>
+        </div>
+
+        <div class="grid g2">
+          <article class="card project reveal" data-tags="ai streaming dwh">
+            <div class="meta"><span class="client">Крупный банк · FIRECODE</span><span>2026</span></div>
+            <h3>Andromeda AI — AI-платформа финансовой аналитики</h3>
+            <p class="muted">Собирает новости, Telegram-каналы, рыночные и корпоративные данные, обогащает и классифицирует их и отдаёт аналитикам и AI-сервисам.</p>
+            <ul>
+              <li>Событийный пайплайн <b>Telegram → Kafka</b>, документы из S3, свечи и дивиденды, ETL диалогов чат-бота</li>
+              <li><b>Feature-пайплайн</b> для новостей: CLI, версионирование фич, тесты и документация</li>
+              <li>Данные для <b>LLM и RAG</b>: датасеты для оценки агента, чанкинг в Qdrant, MCP-витрины по облигациям и новостям</li>
+              <li>Руководил <b>переходом с 235B-модели</b> на лёгкие: инвентаризация вызовов, автобенчмарки, вывод старой модели</li>
+              <li>Сбор альтернативных данных на Playwright: цены маркетплейсов, электроники, туров, топлива</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">macro-F1 0.72 → 0.82</span>
+              <span class="metric">71K меток восстановлено</span>
+              <span class="metric">674K → 301K записей</span>
+              <span class="metric">сбор быстрее на 15%</span>
+            </div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">Qdrant</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">Liquibase</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">Крупный банк · Aston</span><span>2023–2025</span></div>
+            <h3>Антифрод-система в реальном времени</h3>
+            <p class="muted">Каждая карточная и счётная операция получает оценку риска в реальном времени; подозрительные платежи останавливаются или уходят фрод-аналитикам и в AML.</p>
+            <ul>
+              <li>Руководил <b>командой из 3 инженеров</b>: декомпозиция, оценка, бэклог, ревью, менторство</li>
+              <li>Слоистое <b>DWH по Kimball</b> на Greenplum: факты транзакций, измерения клиентов, карт, мерчантов, SCD</li>
+              <li>Слой трансформаций <b>dbt</b>: модели, тесты, документация, Airflow, GitLab CI/CD</li>
+              <li>Загрузка из <b>Kafka</b> и пакетно из PostgreSQL, HDFS, веб-сервисов; оптимизация тяжёлого SQL</li>
+              <li>Проверки качества и алерты на падение объёмов, дрейф схемы, выход за границы</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">real-time скоринг</span>
+              <span class="metric">выше пропускная способность</span>
+              <span class="metric">ниже задержка</span>
+            </div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">dbt</span><span class="tag">Airflow</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">Great Expectations</span><span class="tag">Superset</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">Shieldpay · Aston</span><span>2022–2023</span></div>
+            <h3>Платформа безопасных платежей (эскроу)</h3>
+            <p class="muted">Регулируемая платёжная платформа с интеграциями с банками, платёжными провайдерами и KYC/AML-проверками.</p>
+            <ul>
+              <li>Интеграция транзакций и выплат из <b>PostgreSQL, ClickHouse, Hadoop</b>, внешних сервисов и логов</li>
+              <li>Пайплайны <b>Kafka</b> для аналитики статусов транзакций</li>
+              <li>Очищенные слои в <b>Greenplum</b> — единый источник для BI, отчётов и алертов по аномалиям</li>
+            </ul>
+            <div class="metrics"><span class="metric">−15% времени обработки</span></div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">AWS S3</span><span class="tag">Power BI</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="backend">
+            <div class="meta"><span class="client">Сеть клиник · JetRuby</span><span>2024</span></div>
+            <h3>Программа лояльности для медицинских клиник</h3>
+            <p class="muted">Бэкенд начисления бонусов, транзакций и уровней лояльности.</p>
+            <ul>
+              <li>Схемы <b>PostgreSQL</b>, REST API, интеграции</li>
+              <li>Фоновые задачи на <b>RabbitMQ</b>, тесты</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh">
+            <div class="meta"><span class="client">Личный проект</span><span>2026</span></div>
+            <h3>MOEX DWH — хранилище рыночных данных и новостей</h3>
+            <p class="muted">Открытый проект: котировки, дивиденды и новости Мосбиржи каждый торговый день проходят путь от API до дашборда.</p>
+            <ul>
+              <li>Загрузка MOEX ISS и RSS на <b>Python</b>, инкрементально</li>
+              <li>Звёздная схема в <b>dbt</b>: SCD2, инкрементальный факт, тесты и документация</li>
+              <li>Модели под <b>Snowflake</b>, публичное демо на DuckDB</li>
+              <li>Ежедневный прогон в <b>GitHub Actions</b>, DAG для Airflow</li>
+            </ul>
+            <div class="tags"><span class="tag">Snowflake</span><span class="tag">DuckDB</span><span class="tag">dbt</span><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">GitHub Actions</span></div>
+            <div class="btns" style="margin-top:4px">
+              <a class="btn primary" href="demo.html">Живой дашборд →</a>
+              <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">Код ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="card reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <h3>Похожая задача?</h3>
+            <p>Расскажите, какие у вас данные и что с ними должно происходить — отвечу с оценкой.</p>
+          </div>
+          <a class="btn primary" href="contacts.html">Написать →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Андрей Канцев</span>
+      <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

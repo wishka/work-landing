@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Андрей Канцев</title>
+  <meta name="description" content="Связаться с Андреем Канцевым: телефон, почта, GitHub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">kancev<span>.</span>data</a>
+      <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <ul class="nav">
+        <li><a href="index.html">О себе</a></li>
+        <li><a href="projects.html">Проекты</a></li>
+        <li><a href="demo.html">Демо</a></li>
+        <li><a href="pricing.html">Цены</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:24px">
+      <div class="wrap">
+        <p class="eyebrow">Контакты</p>
+        <h1>Давайте <em>обсудим</em> ваши данные</h1>
+        <p class="lead"><span class="status-dot"></span>Открыт к проектам и к предложениям о работе. Обычно отвечаю в течение дня (Ереван, UTC+4).</p>
+      </div>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="wrap grid g2" style="align-items:start">
+        <ul class="contact-list reveal">
+          <li>
+            <a href="mailto:roucke@mail.ru">
+              <span><span class="k">email</span><br><span class="v">roucke@mail.ru</span></span>
+              <button class="copy" data-copy="roucke@mail.ru">копировать</button>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+79382941411">
+              <span><span class="k">телефон</span><br><span class="v">+7 (938) 294-14-11</span></span>
+              <button class="copy" data-copy="+79382941411">копировать</button>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/wishka" target="_blank" rel="noopener">
+              <span><span class="k">github</span><br><span class="v">github.com/wishka</span></span>
+              <span class="mono muted">↗</span>
+            </a>
+          </li>
+          <li>
+            <div class="row">
+              <span><span class="k">локация</span><br><span class="v">Ереван, Армения</span></span>
+              <span class="mono muted" style="font-size:13px">релокация · удалёнка</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="card reveal">
+          <h3 style="margin-bottom:16px">Короткая заявка</h3>
+          <form id="contact-form">
+            <label>Как вас зовут
+              <input name="name" required placeholder="Имя, компания">
+            </label>
+            <label>Как с вами связаться
+              <input name="contact" required placeholder="Email, Telegram или телефон">
+            </label>
+            <label>Формат
+              <select name="type" id="type">
+                <option value="Аудит данных" data-key="audit">Аудит данных</option>
+                <option value="Пайплайн под ключ" data-key="project">Пайплайн под ключ</option>
+                <option value="Инженер в команду" data-key="team">Инженер в команду</option>
+                <option value="Вакансия / найм" data-key="hire">Вакансия / найм</option>
+                <option value="Другое" data-key="other">Другое</option>
+              </select>
+            </label>
+            <label>Задача
+              <textarea name="message" required placeholder="Какие данные, откуда, что с ними должно происходить и к какому сроку"></textarea>
+            </label>
+            <!-- honeypot: поле скрыто от людей, его заполняют только боты -->
+            <label class="hp" aria-hidden="true">Сайт
+              <input name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <button class="btn primary" type="submit" id="submit-btn">Отправить заявку →</button>
+            <p class="form-status muted" id="form-status" role="status" aria-live="polite">Заявка сразу придёт мне в Telegram.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Андрей Канцев</span>
+      <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

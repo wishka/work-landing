@@ -1,0 +1,119 @@
+<!--
+title: プロジェクト — アンドレイ・カンツェフ
+description: アンドレイ・カンツェフのデータエンジニアリング実績：AI金融分析プラットフォーム、銀行のリアルタイム不正検知、エスクロー決済、dbtとSnowflakeによるMOEXデータウェアハウス。
+-->
+<main>
+    <section class="hero" style="padding-bottom:24px">
+      <div class="wrap">
+        <p class="eyebrow">プロジェクト</p>
+        <h1>趣味ではなく、<em>本番</em>のシステム</h1>
+        <p class="lead">実際の資金と機密性の高い顧客データを扱うプラットフォームです。顧客名は秘密保持契約により非公開としています。</p>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="wrap">
+        <div class="filters">
+          <button class="filter active" data-filter="all">すべて</button>
+          <button class="filter" data-filter="ai">ai / llm</button>
+          <button class="filter" data-filter="dwh">dwh</button>
+          <button class="filter" data-filter="streaming">ストリーミング</button>
+          <button class="filter" data-filter="backend">バックエンド</button>
+        </div>
+
+        <div class="grid g2">
+          <article class="card project reveal" data-tags="ai streaming dwh">
+            <div class="meta"><span class="client">大手銀行 · FIRECODE</span><span>2026</span></div>
+            <h3>Andromeda AI — AI金融分析プラットフォーム</h3>
+            <p class="muted">ニュース、Telegramチャンネル、市場・企業データを収集し、加工・分類したうえでアナリストとAIサービスに提供します。</p>
+            <ul>
+              <li>イベント駆動の<b>Telegram → Kafka</b>パイプライン、S3のドキュメント、株価・配当、チャットボット対話のETL</li>
+              <li>ニュースの<b>特徴量パイプライン</b>：CLI、特徴量のバージョン管理、テストとドキュメント</li>
+              <li><b>LLM・RAG</b>向けデータ：エージェント評価用データセット、Qdrantへのチャンク投入、債券・ニュースのMCPデータマート</li>
+              <li><b>235Bモデルから軽量モデルへの移行</b>を主導：呼び出しの棚卸し、自動ベンチマーク、旧モデルの廃止</li>
+              <li>Playwrightによるオルタナティブデータ収集：EC、家電、旅行、燃料の価格</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">macro-F1 0.72 → 0.82</span>
+              <span class="metric">71Kラベルを復元</span>
+              <span class="metric">674K → 301K レコード</span>
+              <span class="metric">収集速度15%向上</span>
+            </div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">Qdrant</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">Liquibase</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">大手銀行 · Aston</span><span>2023–2025</span></div>
+            <h3>リアルタイム不正検知システム</h3>
+            <p class="muted">カード・口座のすべての取引をリアルタイムでスコアリングし、疑わしい決済は保留するか、不正対策アナリストとAMLチームに回します。</p>
+            <ul>
+              <li><b>エンジニア3名のチーム</b>を統括：タスク分解、見積もり、バックログ管理、レビュー、育成</li>
+              <li>Greenplum上の多層<b>Kimball型DWH</b>：取引ファクト、顧客・カード・加盟店ディメンション、SCD</li>
+              <li><b>dbt</b>の変換レイヤー：モデル、テスト、ドキュメント、Airflow、GitLab CI/CD</li>
+              <li><b>Kafka</b>からのストリーミングとPostgreSQL・HDFS・Webサービスからのバッチ取り込み、重いSQLのチューニング</li>
+              <li>データ品質チェックと、件数減少・スキーマ変化・範囲外の値に対するアラート</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">リアルタイムスコアリング</span>
+              <span class="metric">スループット向上</span>
+              <span class="metric">レイテンシ低減</span>
+            </div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">dbt</span><span class="tag">Airflow</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">Great Expectations</span><span class="tag">Superset</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">Shieldpay · Aston</span><span>2022–2023</span></div>
+            <h3>エスクロー決済プラットフォーム</h3>
+            <p class="muted">銀行、決済事業者、KYC/AMLチェックと連携する規制下の決済プラットフォーム。</p>
+            <ul>
+              <li><b>PostgreSQL・ClickHouse・Hadoop</b>、外部サービス、ログからの取引・支払データ統合</li>
+              <li>取引ステータス分析のための<b>Kafka</b>パイプライン</li>
+              <li><b>Greenplum</b>のクレンジング層を、BI・レポート・異常検知アラートの単一ソースとして構築</li>
+            </ul>
+            <div class="metrics"><span class="metric">処理時間 −15%</span></div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">AWS S3</span><span class="tag">Power BI</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="backend">
+            <div class="meta"><span class="client">クリニックチェーン · JetRuby</span><span>2024</span></div>
+            <h3>医療クリニック向けロイヤルティプログラム</h3>
+            <p class="muted">ポイント付与、取引、会員ランクのバックエンド。</p>
+            <ul>
+              <li><b>PostgreSQL</b>のスキーマ設計、REST API、外部連携</li>
+              <li><b>RabbitMQ</b>によるバックグラウンド処理、テスト</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh">
+            <div class="meta"><span class="client">個人プロジェクト</span><span>2026</span></div>
+            <h3>MOEX DWH — 市場データ・ニュースのデータウェアハウス</h3>
+            <p class="muted">オープンソースのプロジェクトです。モスクワ取引所の株価・配当・ニュースが、毎取引日にAPIからダッシュボードまで自動で流れます。</p>
+            <ul>
+              <li><b>Python</b>によるMOEX ISSとRSSの差分取り込み</li>
+              <li><b>dbt</b>によるスタースキーマ：SCD2、増分ファクト、テストとドキュメント</li>
+              <li>モデルは<b>Snowflake</b>向け、公開デモはDuckDBで稼働</li>
+              <li><b>GitHub Actions</b>で毎日実行、Airflow用DAGも用意</li>
+            </ul>
+            <div class="tags"><span class="tag">Snowflake</span><span class="tag">DuckDB</span><span class="tag">dbt</span><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">GitHub Actions</span></div>
+            <div class="btns" style="margin-top:4px">
+              <a class="btn primary" href="demo.html">ライブダッシュボード →</a>
+              <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">コード ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="card reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <h3>同様の課題をお持ちですか？</h3>
+            <p>お持ちのデータと実現したいことをお知らせください。見積もりとあわせてご回答します。</p>
+          </div>
+          <a class="btn primary" href="contacts.html">お問い合わせ →</a>
+        </div>
+      </div>
+    </section>
+  </main>

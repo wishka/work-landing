@@ -1,0 +1,128 @@
+<!--
+title: ライブデモ：MOEXデータウェアハウス — アンドレイ・カンツェフ
+description: モスクワ取引所の市場データとニュースを扱うDWHのライブダッシュボード。Pythonでの取り込み、dbtのスタースキーマ、Snowflake/DuckDB、毎取引日に自動更新。
+scripts: js/demo.js
+-->
+<main>
+    <section class="hero" style="padding-bottom:16px">
+      <div class="wrap">
+        <p class="eyebrow">ライブデモ · 毎取引日に更新</p>
+        <h1><em>MOEX</em>市場データ＆ニュースのDWH</h1>
+        <p class="lead">取引所APIとRSSからのPythonによる取り込み、テスト付きのdbtスタースキーマ、GitHub Actionsでの日次実行を備えたオープンソースのプロジェクトです。以下の表示はすべてDWHのデータマートから読み込んでいます。</p>
+        <div class="status-line" id="status"><span>データを読み込み中…</span></div>
+        <div class="btns">
+          <a class="btn primary" id="docs-link" href="https://wishka.github.io/moex-dwh/docs/" target="_blank" rel="noopener">dbt docs・モデル系譜 ↗</a>
+          <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">GitHubのコード ↗</a>
+        </div>
+        <div class="pipeline" aria-label="パイプライン構成">
+          <span class="node">MOEX ISS · RSS</span><span class="arrow"></span>
+          <span class="node">raw</span><span class="arrow"></span>
+          <span class="node">staging</span><span class="arrow"></span>
+          <span class="node">marts</span><span class="arrow"></span>
+          <span class="node on">このダッシュボード ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboard">
+      <section>
+        <div class="wrap grid g4" id="tiles"></div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>等ウェイト・バスケット指数</h3>
+                <div class="sub">主要16銘柄、期間初日を100として算出 · マート <span class="mono">mart_market_daily</span></div>
+              </div>
+              <div class="seg" id="range" role="group" aria-label="期間">
+                <button data-days="30">1ヶ月</button><button data-days="91">3ヶ月</button><button data-days="182">6ヶ月</button><button data-days="365" class="active">1年</button>
+              </div>
+            </div>
+            <div class="chart" id="index-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>銘柄一覧</h3>
+                <div class="sub">行をクリックすると下に株価チャートを表示 · マート <span class="mono">mart_security_overview</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="overview">
+                <thead>
+                  <tr>
+                    <th data-key="secid">銘柄</th>
+                    <th data-key="sector">セクター</th>
+                    <th data-key="close_price">株価（₽）</th>
+                    <th data-key="return_1d">1日</th>
+                    <th data-key="return_1m">1ヶ月</th>
+                    <th data-key="return_ytd" class="sorted">年初来</th>
+                    <th data-key="volatility_30d">ボラティリティ</th>
+                    <th data-key="dividend_yield_ltm">配当利回り</th>
+                    <th data-key="news_mentions_7d">ニュース7日</th>
+                    <th>3ヶ月</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3 id="price-title">株価</h3>
+                <div class="sub">終値（₽）· ファクト <span class="mono">fct_daily_prices</span> （増分更新）</div>
+              </div>
+            </div>
+            <div class="chart" id="price-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap grid g2" style="align-items:start">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>企業ニュース</h3>
+                <div class="sub">インテルファクスとRBC（見出しはロシア語）、言及はdbtの正規表現で抽出</div>
+              </div>
+            </div>
+            <ul class="news-list" id="news"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">仕組み</h3>
+            <ul class="project" style="list-style:none;display:grid;gap:10px">
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">取り込み：</b>外部ライブラリなしのPython、MOEX ISSのページング取得、リトライ、最終日からの差分取り込み。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">モデル：</b>Kimball方式のstaging → intermediate → marts、snapshotによる銘柄マスタのSCD2、増分更新の価格ファクト。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">品質：</b>一意性・参照整合性・値の範囲・ソース鮮度のテスト。最新実行の結果はページ上部に表示しています。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">DWH：</b>モデルはSnowflake向け。公開デモは同じモデルをDuckDBで実行し、方言の違いはマクロで吸収しています。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">オーケストレーション：</b>平日のモスクワ時間19:20にGitHub Actionsで実行。Airflow用DAGも同梱。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="empty" hidden>
+      <div class="wrap">
+        <div class="card empty">
+          <h3>データはまだ公開されていません</h3>
+          <p>パイプラインの初回実行後にデータマートが公開されます。それまでは <a href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">プロジェクトのコード</a>をご覧ください。</p>
+        </div>
+      </div>
+    </section>
+  </main>

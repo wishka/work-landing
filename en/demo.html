@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demo: MOEX data warehouse — Andrew Kancev</title>
+  <meta name="description" content="A live dashboard on top of a Moscow Exchange market data and news warehouse: Python ingestion, dbt star schema, Snowflake/DuckDB, refreshed every trading day.">
+  <meta name="author" content="Andrew Kancev">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="canonical" href="https://work-landing-two.vercel.app/en/demo.html">
+  <link rel="alternate" hreflang="ru" href="https://work-landing-two.vercel.app/demo.html">
+  <link rel="alternate" hreflang="en" href="https://work-landing-two.vercel.app/en/demo.html">
+  <link rel="alternate" hreflang="ja" href="https://work-landing-two.vercel.app/ja/demo.html">
+  <link rel="alternate" hreflang="x-default" href="https://work-landing-two.vercel.app/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kancev.data">
+  <meta property="og:title" content="Live demo: MOEX data warehouse — Andrew Kancev">
+  <meta property="og:description" content="A live dashboard on top of a Moscow Exchange market data and news warehouse: Python ingestion, dbt star schema, Snowflake/DuckDB, refreshed every trading day.">
+  <meta property="og:url" content="https://work-landing-two.vercel.app/en/demo.html">
+  <meta property="og:image" content="https://work-landing-two.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./">kancev<span>.</span>data</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="demo.html" aria-current="page" class="active">Demo</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contacts.html">Contact</a></li>
+      </ul>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../demo.html" hreflang="ru" lang="ru" title="Русский" data-lang="ru">RU</a>
+        <a href="demo.html" hreflang="en" lang="en" title="English" aria-current="true" class="active" data-lang="en">EN</a>
+        <a href="../ja/demo.html" hreflang="ja" lang="ja" title="日本語" data-lang="ja">JA</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+    <section class="hero" style="padding-bottom:16px">
+      <div class="wrap">
+        <p class="eyebrow">Live demo · refreshed every trading day</p>
+        <h1>A <em>MOEX</em> market data &amp; news warehouse</h1>
+        <p class="lead">My open-source project: Python ingestion from the exchange API and RSS feeds, a tested dbt star schema and a daily run in GitHub Actions. Everything below is read from the warehouse's data marts.</p>
+        <div class="status-line" id="status"><span>Loading data…</span></div>
+        <div class="btns">
+          <a class="btn primary" id="docs-link" href="https://wishka.github.io/moex-dwh/docs/" target="_blank" rel="noopener">dbt docs &amp; model lineage ↗</a>
+          <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">Code on GitHub ↗</a>
+        </div>
+        <div class="pipeline" aria-label="Pipeline diagram">
+          <span class="node">MOEX ISS · RSS</span><span class="arrow"></span>
+          <span class="node">raw</span><span class="arrow"></span>
+          <span class="node">staging</span><span class="arrow"></span>
+          <span class="node">marts</span><span class="arrow"></span>
+          <span class="node on">this dashboard ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboard">
+      <section>
+        <div class="wrap grid g4" id="tiles"></div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Equal-weight basket index</h3>
+                <div class="sub">16 blue chips, base 100 at the start of history · mart <span class="mono">mart_market_daily</span></div>
+              </div>
+              <div class="seg" id="range" role="group" aria-label="Period">
+                <button data-days="30">1M</button><button data-days="91">3M</button><button data-days="182">6M</button><button data-days="365" class="active">1Y</button>
+              </div>
+            </div>
+            <div class="chart" id="index-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Stocks</h3>
+                <div class="sub">Click a row to see its price chart below · mart <span class="mono">mart_security_overview</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="overview">
+                <thead>
+                  <tr>
+                    <th data-key="secid">stock</th>
+                    <th data-key="sector">sector</th>
+                    <th data-key="close_price">price, ₽</th>
+                    <th data-key="return_1d">1D</th>
+                    <th data-key="return_1m">1M</th>
+                    <th data-key="return_ytd" class="sorted">YTD</th>
+                    <th data-key="volatility_30d">volatility</th>
+                    <th data-key="dividend_yield_ltm">div. 12M</th>
+                    <th data-key="news_mentions_7d">news 7D</th>
+                    <th>3M</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3 id="price-title">Price</h3>
+                <div class="sub">Close price, ₽ · fact <span class="mono">fct_daily_prices</span> (incremental)</div>
+              </div>
+            </div>
+            <div class="chart" id="price-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap grid g2" style="align-items:start">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Company news</h3>
+                <div class="sub">Interfax and RBC (headlines in Russian); mentions matched with regexes in dbt</div>
+              </div>
+            </div>
+            <ul class="news-list" id="news"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">How it works</h3>
+            <ul class="project" style="list-style:none;display:grid;gap:10px">
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Ingestion:</b> dependency-free Python, paginated MOEX ISS export, retries, incremental loads from the last date.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Models:</b> Kimball-style staging → intermediate → marts, SCD2 reference data via snapshots, an incremental price fact.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Quality:</b> uniqueness, relationship, range and source-freshness tests — the latest run's results are at the top of the page.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Warehouse:</b> models target Snowflake; the public demo runs the same models on DuckDB, with dialect differences hidden in macros.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Orchestration:</b> GitHub Actions on weekdays at 19:20 Moscow time; an Airflow DAG is included.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="empty" hidden>
+      <div class="wrap">
+        <div class="card empty">
+          <h3>Data hasn't been published yet</h3>
+          <p>The pipeline publishes the marts after its first run. Meanwhile, have a look at the <a href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">project code</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Andrew Kancev</span>
+      <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/demo.js"></script>
+</body>
+</html>

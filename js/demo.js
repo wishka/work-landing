@@ -13,12 +13,44 @@
 
   const state = { overview: [], prices: {}, market: [], days: 365, sortKey: "return_ytd", sortAsc: false, selected: null };
 
+  // ---------- язык ----------
+  const LANG = (document.documentElement.lang || "ru").slice(0, 2);
+  const LOCALE = { ru: "ru-RU", en: "en-GB", ja: "ja-JP" }[LANG] || "ru-RU";
+  const T = {
+    ru: { noData: "Нет данных за период", updated: "обновлено", tradeDate: "торги на", warehouse: "хранилище", tests: "dbt-тесты",
+          rows: "строк в факте дневных цен", up: "бумаг выросли за последний день", mentions: "упоминаний компаний в новостях",
+          build: "время dbt build", sec: " с", price: "Цена", noNews: "За последние дни упоминаний не найдено.", unavailable: "Данные пока недоступны" },
+    en: { noData: "No data for this period", updated: "updated", tradeDate: "trading day", warehouse: "warehouse", tests: "dbt tests",
+          rows: "rows in the daily price fact", up: "stocks rose on the last day", mentions: "company mentions in the news",
+          build: "dbt build time", sec: " s", price: "Price", noNews: "No mentions in the last few days.", unavailable: "Data not available yet" },
+    ja: { noData: "この期間のデータはありません", updated: "更新", tradeDate: "取引日", warehouse: "DWH", tests: "dbtテスト",
+          rows: "日次価格ファクトの行数", up: "直近取引日に上昇した銘柄", mentions: "ニュースでの企業言及数",
+          build: "dbt build 所要時間", sec: " 秒", price: "株価", noNews: "直近の言及はありません。", unavailable: "データはまだありません" },
+  }[LANG] || {};
+  // Названия и секторы в данных — на русском; для других языков переводим здесь
+  const NAMES = {
+    en: { SBER: "Sberbank", VTBR: "VTB Bank", MOEX: "Moscow Exchange", GAZP: "Gazprom", LKOH: "Lukoil", ROSN: "Rosneft",
+          NVTK: "Novatek", TATN: "Tatneft", GMKN: "Nornickel", PLZL: "Polyus", CHMF: "Severstal", ALRS: "Alrosa",
+          YDEX: "Yandex", MTSS: "MTS", MGNT: "Magnit", AFLT: "Aeroflot" },
+    ja: { SBER: "ズベルバンク", VTBR: "VTB銀行", MOEX: "モスクワ取引所", GAZP: "ガスプロム", LKOH: "ルクオイル", ROSN: "ロスネフチ",
+          NVTK: "ノヴァテク", TATN: "タトネフチ", GMKN: "ノリリスク・ニッケル", PLZL: "ポリュス", CHMF: "セヴェルスターリ", ALRS: "アルロサ",
+          YDEX: "ヤンデックス", MTSS: "MTS", MGNT: "マグニト", AFLT: "アエロフロート" },
+  };
+  const SECTORS = {
+    en: { "Финансы": "Financials", "Нефть и газ": "Oil & gas", "Металлы и добыча": "Metals & mining", "Технологии": "Technology",
+          "Телеком": "Telecom", "Потребительский сектор": "Consumer", "Транспорт": "Transport" },
+    ja: { "Финансы": "金融", "Нефть и газ": "石油・ガス", "Металлы и добыча": "金属・鉱業", "Технологии": "テクノロジー",
+          "Телеком": "通信", "Потребительский сектор": "消費財", "Транспорт": "運輸" },
+  };
+  const nameOf = (o) => (NAMES[LANG] && NAMES[LANG][o.secid]) || o.name_ru || "";
+  const sectorOf = (o) => (SECTORS[LANG] && SECTORS[LANG][o.sector]) || o.sector || "";
+
   // ---------- форматирование ----------
-  const nf = (d) => new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const nf = (d) => new Intl.NumberFormat(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
   const fmtPrice = (v) => (v == null ? "—" : nf(v < 10 ? 3 : v < 1000 ? 2 : 0).format(v));
   const fmtPct = (v, sign = true) => (v == null ? "—" : (sign && v > 0 ? "+" : "") + nf(1).format(v * 100) + "%");
   const fmtInt = (v) => (v == null ? "—" : nf(0).format(v));
-  const fmtDate = (s, opts) => new Date(s).toLocaleDateString("ru-RU", opts || { day: "numeric", month: "short", year: "numeric" });
+  const fmtDate = (s, opts) => new Date(s).toLocaleDateString(LOCALE, opts || { day: "numeric", month: "short", year: "numeric" });
 
   function el(tag, attrs, text) {
     const n = document.createElement(tag);
@@ -43,7 +75,7 @@
   function lineChart(host, points, fmt) {
     host.textContent = "";
     if (!points.length) {
-      host.appendChild(el("div", { class: "empty" }, "Нет данных за период"));
+      host.appendChild(el("div", { class: "empty" }, T.noData));
       return;
     }
     const W = host.clientWidth || 800, H = host.clientHeight || 280;
@@ -135,10 +167,10 @@
     const total = Object.values(t).reduce((a, b) => a + b, 0);
     const ok = (t.pass || 0) + (t.warn || 0);
     const items = [
-      ["обновлено", new Date(meta.built_at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })],
-      ["торги на", meta.last_trade_date ? fmtDate(meta.last_trade_date) : "—"],
-      ["хранилище", meta.warehouse === "snowflake" ? "Snowflake" : "DuckDB"],
-      ["dbt-тесты", total ? `${ok}/${total} ✓` : "—"],
+      [T.updated, new Date(meta.built_at).toLocaleString(LOCALE, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })],
+      [T.tradeDate, meta.last_trade_date ? fmtDate(meta.last_trade_date) : "—"],
+      [T.warehouse, meta.warehouse === "snowflake" ? "Snowflake" : "DuckDB"],
+      [T.tests, total ? `${ok}/${total} ✓` : "—"],
     ];
     for (const [k, v] of items) {
       const span = el("span", null, k + " ");
@@ -153,10 +185,10 @@
     const rc = meta.row_counts || {};
     const up = overview.filter((o) => (o.return_1d || 0) > 0).length;
     const tiles = [
-      [fmtInt(rc.fct_daily_prices), "строк в факте дневных цен"],
-      [`${up}/${overview.length}`, "бумаг выросли за последний день"],
-      [fmtInt(rc.fct_news_mentions), "упоминаний компаний в новостях"],
-      [meta.dbt && meta.dbt.elapsed_sec != null ? meta.dbt.elapsed_sec + " с" : "—", "время dbt build"],
+      [fmtInt(rc.fct_daily_prices), T.rows],
+      [`${up}/${overview.length}`, T.up],
+      [fmtInt(rc.fct_news_mentions), T.mentions],
+      [meta.dbt && meta.dbt.elapsed_sec != null ? meta.dbt.elapsed_sec + T.sec : "—", T.build],
     ];
     for (const [num, lbl] of tiles) {
       const c = el("div", { class: "card stat" });
@@ -177,7 +209,7 @@
   function renderPrice() {
     const sec = state.overview.find((o) => o.secid === state.selected);
     const title = document.getElementById("price-title");
-    title.textContent = sec ? `${sec.secid} · ${sec.name_ru}` : "Цена";
+    title.textContent = sec ? `${sec.secid} · ${nameOf(sec)}` : T.price;
     const series = state.prices[state.selected] || [];
     const pts = series.map(([d, v]) => ({ t: new Date(d).getTime(), v })).filter((p) => p.v != null);
     lineChart(document.getElementById("price-chart"), pts, fmtPrice);
@@ -196,18 +228,18 @@
       const x = a[k], y = b[k];
       if (x == null) return 1;
       if (y == null) return -1;
-      return (typeof x === "string" ? x.localeCompare(y, "ru") : x - y) * dir;
+      return (typeof x === "string" ? x.localeCompare(y, LANG) : x - y) * dir;
     });
     for (const o of rows) {
       const tr = el("tr", { tabindex: "0" });
       if (o.secid === state.selected) tr.classList.add("selected");
       const name = el("td", { class: "name" });
-      name.append(el("b", null, o.secid), el("span", null, o.name_ru || ""));
+      name.append(el("b", null, o.secid), el("span", null, nameOf(o)));
       const spark = el("td");
       spark.appendChild(sparkline((state.prices[o.secid] || []).slice(-63)));
       tr.append(
         name,
-        el("td", { class: "name" }, o.sector || ""),
+        el("td", { class: "name" }, sectorOf(o)),
         el("td", null, fmtPrice(o.close_price)),
         pctCell(o.return_1d),
         pctCell(o.return_1m),
@@ -233,7 +265,7 @@
     ul.textContent = "";
     const items = (news.latest || []).slice(0, 8);
     if (!items.length) {
-      ul.appendChild(el("li", { class: "muted" }, "За последние дни упоминаний не найдено."));
+      ul.appendChild(el("li", { class: "muted" }, T.noNews));
       return;
     }
     for (const n of items) {
@@ -241,7 +273,7 @@
       const url = safeUrl(n.link);
       li.appendChild(url ? el("a", { href: url, target: "_blank", rel: "noopener nofollow" }, n.title) : el("span", null, n.title));
       const meta = el("div", { class: "meta" });
-      meta.appendChild(el("span", null, `${n.source} · ${new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(n.published_at) ? n.published_at : n.published_at + "Z").toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`));
+      meta.appendChild(el("span", null, `${n.source} · ${new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(n.published_at) ? n.published_at : n.published_at + "Z").toLocaleString(LOCALE, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`));
       for (const s of n.secids || []) meta.appendChild(el("span", { class: "chip" }, s));
       li.appendChild(meta);
       ul.appendChild(li);
@@ -266,7 +298,7 @@
       console.warn("demo data unavailable:", e);
       document.getElementById("dashboard").hidden = true;
       document.getElementById("empty").hidden = false;
-      document.getElementById("status").textContent = "Данные пока недоступны";
+      document.getElementById("status").textContent = T.unavailable;
     }
   }
 

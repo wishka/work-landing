@@ -16,7 +16,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler
 
 MAX_BODY = 16 * 1024
-LIMITS = {"name": 120, "contact": 160, "type": 60, "message": 3000}
+LIMITS = {"name": 120, "contact": 160, "type": 60, "message": 3000, "lang": 5}
 MIN_FILL_SECONDS = 3  # боты отправляют форму мгновенно
 
 
@@ -53,6 +53,7 @@ def render(lead: dict) -> str:
     return (
         "<b>Новая заявка с сайта</b>\n"
         f"<b>Формат:</b> {e(lead['type'] or '—')}\n"
+        f"<b>Язык сайта:</b> {e(lead['lang'] or 'ru')}\n"
         f"<b>Имя:</b> {e(lead['name'])}\n"
         f"<b>Контакт:</b> {e(lead['contact'])}\n\n"
         f"{e(lead['message'])}"

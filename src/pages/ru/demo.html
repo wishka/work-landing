@@ -1,0 +1,128 @@
+<!--
+title: Демо: хранилище MOEX — Андрей Канцев
+description: Живой дашборд по хранилищу рыночных данных Мосбиржи и новостей: Python, dbt, Snowflake/DuckDB, ежедневное обновление.
+scripts: js/demo.js
+-->
+<main>
+    <section class="hero" style="padding-bottom:16px">
+      <div class="wrap">
+        <p class="eyebrow">Живое демо · обновляется каждый торговый день</p>
+        <h1>Хранилище <em>MOEX</em> и новостей</h1>
+        <p class="lead">Мой открытый проект: загрузка с биржи и из RSS на Python, звёздная схема в dbt с тестами, ежедневный прогон в GitHub Actions. Всё, что ниже, читается из витрин хранилища.</p>
+        <div class="status-line" id="status"><span>Загружаю данные…</span></div>
+        <div class="btns">
+          <a class="btn primary" id="docs-link" href="https://wishka.github.io/moex-dwh/docs/" target="_blank" rel="noopener">dbt docs и граф моделей ↗</a>
+          <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">Код на GitHub ↗</a>
+        </div>
+        <div class="pipeline" aria-label="Схема пайплайна">
+          <span class="node">MOEX ISS · RSS</span><span class="arrow"></span>
+          <span class="node">raw</span><span class="arrow"></span>
+          <span class="node">staging</span><span class="arrow"></span>
+          <span class="node">marts</span><span class="arrow"></span>
+          <span class="node on">этот дашборд ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboard">
+      <section>
+        <div class="wrap grid g4" id="tiles"></div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Равновзвешенный индекс корзины</h3>
+                <div class="sub">16 голубых фишек, база 100 на начало истории · витрина <span class="mono">mart_market_daily</span></div>
+              </div>
+              <div class="seg" id="range" role="group" aria-label="Период">
+                <button data-days="30">1М</button><button data-days="91">3М</button><button data-days="182">6М</button><button data-days="365" class="active">1Г</button>
+              </div>
+            </div>
+            <div class="chart" id="index-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Бумаги</h3>
+                <div class="sub">Нажмите на строку — график цены ниже · витрина <span class="mono">mart_security_overview</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="overview">
+                <thead>
+                  <tr>
+                    <th data-key="secid">бумага</th>
+                    <th data-key="sector">сектор</th>
+                    <th data-key="close_price">цена, ₽</th>
+                    <th data-key="return_1d">1д</th>
+                    <th data-key="return_1m">1м</th>
+                    <th data-key="return_ytd" class="sorted">с начала года</th>
+                    <th data-key="volatility_30d">волатильность</th>
+                    <th data-key="dividend_yield_ltm">див. 12м</th>
+                    <th data-key="news_mentions_7d">новости 7д</th>
+                    <th>3 мес.</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3 id="price-title">Цена</h3>
+                <div class="sub">Цена закрытия, ₽ · факт <span class="mono">fct_daily_prices</span> (инкрементальный)</div>
+              </div>
+            </div>
+            <div class="chart" id="price-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap grid g2" style="align-items:start">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>Новости о компаниях</h3>
+                <div class="sub">Интерфакс и РБК, упоминания найдены регулярками в dbt</div>
+              </div>
+            </div>
+            <ul class="news-list" id="news"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Как это устроено</h3>
+            <ul class="project" style="list-style:none;display:grid;gap:10px">
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Загрузка:</b> Python без внешних библиотек, постраничная выгрузка MOEX ISS, ретраи, инкремент от последней даты.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Модели:</b> staging → intermediate → marts по Kimball, SCD2 справочника через snapshot, инкрементальный факт цен.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Качество:</b> тесты уникальности, связей, диапазонов и свежести источников — результаты последнего прогона вверху страницы.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Хранилище:</b> модели под Snowflake; публичное демо крутится на DuckDB с теми же моделями, различия диалектов — в макросах.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">Оркестрация:</b> GitHub Actions по будням в 19:20 МСК; есть DAG для Airflow.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="empty" hidden>
+      <div class="wrap">
+        <div class="card empty">
+          <h3>Данные ещё не опубликованы</h3>
+          <p>Пайплайн выкладывает витрины после первого запуска. Пока можно посмотреть <a href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">код проекта</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>

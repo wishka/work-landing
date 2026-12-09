@@ -1,0 +1,119 @@
+<!--
+title: Projects — Andrew Kancev, Data Engineer
+description: Data engineering projects by Andrew Kancev: an AI financial analytics platform, real-time bank fraud detection, escrow payments and an open MOEX data warehouse on dbt and Snowflake.
+-->
+<main>
+    <section class="hero" style="padding-bottom:24px">
+      <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h1>Production systems, not <em>toy projects</em></h1>
+        <p class="lead">Platforms that handle real money and sensitive customer data. Client names are withheld under NDA.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="wrap">
+        <div class="filters">
+          <button class="filter active" data-filter="all">all</button>
+          <button class="filter" data-filter="ai">ai / llm</button>
+          <button class="filter" data-filter="dwh">dwh</button>
+          <button class="filter" data-filter="streaming">streaming</button>
+          <button class="filter" data-filter="backend">backend</button>
+        </div>
+
+        <div class="grid g2">
+          <article class="card project reveal" data-tags="ai streaming dwh">
+            <div class="meta"><span class="client">Major bank · FIRECODE</span><span>2026</span></div>
+            <h3>Andromeda AI — AI-powered financial analytics</h3>
+            <p class="muted">Collects news, Telegram channels, market and corporate data, enriches and classifies it, and serves it to analysts and AI services.</p>
+            <ul>
+              <li>Event-driven <b>Telegram → Kafka</b> pipeline, S3 documents, price candles and dividends, chatbot dialogue ETL</li>
+              <li>News <b>feature pipeline</b>: CLI, versioned features, tests and documentation</li>
+              <li>Data for <b>LLM and RAG</b>: agent evaluation datasets, chunking into Qdrant, MCP marts for bonds and news</li>
+              <li>Led the <b>migration off a 235B model</b> to lightweight ones: call inventory, automated benchmarks, decommissioning</li>
+              <li>Alternative data collection with Playwright: marketplace, electronics, travel and fuel prices</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">macro-F1 0.72 → 0.82</span>
+              <span class="metric">71K labels recovered</span>
+              <span class="metric">674K → 301K records</span>
+              <span class="metric">collection 15% faster</span>
+            </div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">Qdrant</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">Liquibase</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">Major bank · Aston</span><span>2023–2025</span></div>
+            <h3>Real-time fraud detection</h3>
+            <p class="muted">Every card and account transaction is risk-scored in real time; suspicious payments are held or routed to fraud analysts and the AML team.</p>
+            <ul>
+              <li>Led a <b>team of 3 engineers</b>: task breakdown, estimation, backlog, reviews, mentoring</li>
+              <li>Layered <b>Kimball warehouse</b> on Greenplum: transaction facts; customer, card and merchant dimensions; SCD</li>
+              <li><b>dbt</b> transformation layer: models, tests, docs, Airflow, GitLab CI/CD</li>
+              <li>Streaming from <b>Kafka</b> and batch loads from PostgreSQL, HDFS and web services; heavy SQL tuning</li>
+              <li>Data quality checks and alerts on volume drops, schema drift and out-of-range values</li>
+            </ul>
+            <div class="metrics">
+              <span class="metric">real-time scoring</span>
+              <span class="metric">higher throughput</span>
+              <span class="metric">lower latency</span>
+            </div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">dbt</span><span class="tag">Airflow</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">Great Expectations</span><span class="tag">Superset</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh streaming">
+            <div class="meta"><span class="client">Shieldpay · Aston</span><span>2022–2023</span></div>
+            <h3>Secure (escrow) payments platform</h3>
+            <p class="muted">A regulated payments platform integrated with banks, payment providers and KYC/AML checks.</p>
+            <ul>
+              <li>Integrated transactions and payouts from <b>PostgreSQL, ClickHouse, Hadoop</b>, external services and logs</li>
+              <li><b>Kafka</b> pipelines for transaction-status analytics</li>
+              <li>Cleansed layers in <b>Greenplum</b> as the single source for BI, reports and anomaly alerts</li>
+            </ul>
+            <div class="metrics"><span class="metric">−15% processing time</span></div>
+            <div class="tags"><span class="tag">Greenplum</span><span class="tag">ClickHouse</span><span class="tag">Kafka</span><span class="tag">PySpark</span><span class="tag">AWS S3</span><span class="tag">Power BI</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="backend">
+            <div class="meta"><span class="client">Clinic network · JetRuby</span><span>2024</span></div>
+            <h3>Loyalty programme for medical clinics</h3>
+            <p class="muted">Backend for bonus accrual, transactions and loyalty tiers.</p>
+            <ul>
+              <li><b>PostgreSQL</b> schemas, REST APIs, integrations</li>
+              <li>Background jobs on <b>RabbitMQ</b>, tests</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span></div>
+          </article>
+
+          <article class="card project reveal" data-tags="dwh">
+            <div class="meta"><span class="client">Personal project</span><span>2026</span></div>
+            <h3>MOEX DWH — market data &amp; news warehouse</h3>
+            <p class="muted">An open-source project: every trading day, Moscow Exchange prices, dividends and news flow from the API all the way to a dashboard.</p>
+            <ul>
+              <li>Incremental MOEX ISS and RSS ingestion in <b>Python</b></li>
+              <li>Star schema in <b>dbt</b>: SCD2, an incremental fact, tests and docs</li>
+              <li>Models built for <b>Snowflake</b>; the public demo runs on DuckDB</li>
+              <li>Daily runs in <b>GitHub Actions</b>, plus an Airflow DAG</li>
+            </ul>
+            <div class="tags"><span class="tag">Snowflake</span><span class="tag">DuckDB</span><span class="tag">dbt</span><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">GitHub Actions</span></div>
+            <div class="btns" style="margin-top:4px">
+              <a class="btn primary" href="demo.html">Live dashboard →</a>
+              <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="card reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+          <div>
+            <h3>Have a similar challenge?</h3>
+            <p>Tell me what data you have and what needs to happen to it — I'll reply with an estimate.</p>
+          </div>
+          <a class="btn primary" href="contacts.html">Get in touch →</a>
+        </div>
+      </div>
+    </section>
+  </main>

@@ -1,10 +1,45 @@
-// Общая логика для всех страниц
+// Общая логика для всех страниц и языков (язык берётся из <html lang>)
 (function () {
-  // Подсветка активного пункта меню
-  const page = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav a").forEach((a) => {
-    if (a.getAttribute("href") === page) a.classList.add("active");
-  });
+  "use strict";
+
+  const LANG = (document.documentElement.lang || "ru").slice(0, 2);
+  const EMAIL = "roucke013@gmail.com";
+
+  const T = {
+    ru: {
+      copied: "скопировано",
+      sending: "Отправляю…",
+      sent: "Спасибо! Заявка у меня, отвечу в течение дня.",
+      invalid: "Проверьте, что заполнены имя, контакт и описание задачи.",
+      fallback: "Не получилось отправить напрямую — открываю почту с готовым письмом.",
+      subject: "Запрос с сайта",
+      fields: ["Имя", "Контакт", "Формат"],
+    },
+    en: {
+      copied: "copied",
+      sending: "Sending…",
+      sent: "Thank you! I've got your request and will reply within a day.",
+      invalid: "Please fill in your name, contact and a short description of the task.",
+      fallback: "Couldn't send it directly — opening your email client with a ready message.",
+      subject: "Website enquiry",
+      fields: ["Name", "Contact", "Format"],
+    },
+    ja: {
+      copied: "コピーしました",
+      sending: "送信中…",
+      sent: "ありがとうございます。内容を確認し、1営業日以内にご連絡します。",
+      invalid: "お名前・連絡先・ご相談内容をご入力ください。",
+      fallback: "直接送信できなかったため、メールアプリを開きます。",
+      subject: "ウェブサイトからのお問い合わせ",
+      fields: ["お名前", "連絡先", "ご相談の種類"],
+    },
+  }[LANG] || null;
+  const t = T || {};
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+  };
 
   // Мобильное меню
   const burger = document.querySelector(".burger");
@@ -15,6 +50,40 @@
       burger.setAttribute("aria-expanded", String(open));
     });
   }
+
+  // Переключатель языка: запоминаем выбор
+  document.querySelectorAll(".lang-switch a").forEach((a) =>
+    a.addEventListener("click", () => store.set("lang", a.dataset.lang))
+  );
+
+  // Подсказка о языке — без автоматических редиректов (они мешают поисковикам).
+  // Показываем один раз, если браузер на en/ja, а человек открыл другую версию и сам язык не выбирал.
+  (function langHint() {
+    if (store.get("lang") || store.get("lang-hint-closed")) return;
+    const want = (navigator.languages || [navigator.language || ""])
+      .map((l) => String(l).slice(0, 2).toLowerCase())
+      .find((l) => ["ru", "en", "ja"].includes(l));
+    if (!want || want === LANG) return;
+    const link = document.querySelector(`.lang-switch a[data-lang="${want}"]`);
+    const hint = { en: "This site is available in English:", ja: "このサイトは日本語でもご覧いただけます：", ru: "Сайт есть на русском:" }[want];
+    if (!link || !hint) return;
+    const box = document.createElement("div");
+    box.className = "lang-hint";
+    box.setAttribute("lang", want);
+    const text = document.createElement("span");
+    text.textContent = hint + " ";
+    const a = document.createElement("a");
+    a.href = link.getAttribute("href");
+    a.textContent = link.getAttribute("title") + " →";
+    a.addEventListener("click", () => store.set("lang", want));
+    text.appendChild(a);
+    const close = document.createElement("button");
+    close.setAttribute("aria-label", "×");
+    close.textContent = "×";
+    close.addEventListener("click", () => { store.set("lang-hint-closed", "1"); box.remove(); });
+    box.append(text, close);
+    setTimeout(() => document.body.appendChild(box), 1200);
+  })();
 
   // Плавное появление блоков
   const els = document.querySelectorAll(".reveal");
@@ -54,17 +123,16 @@
       e.preventDefault();
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        const t = btn.textContent;
-        btn.textContent = "скопировано";
-        setTimeout(() => (btn.textContent = t), 1400);
+        const old = btn.textContent;
+        btn.textContent = t.copied;
+        setTimeout(() => (btn.textContent = old), 1400);
       } catch (_) {}
     })
   );
 
-  // Форма: собирает письмо и открывает почтовый клиент (без бэкенда)
+  // Форма заявки → /api/lead (Vercel Function → Telegram), запасной путь — письмо
   const form = document.querySelector("#contact-form");
   if (form) {
-    // Предвыбор формата из ссылки (?type=audit|project|team)
     const key = new URLSearchParams(location.search).get("type");
     const opt = key && form.querySelector(`option[data-key="${key}"]`);
     if (opt) opt.selected = true;
@@ -74,14 +142,11 @@
     const btn = document.querySelector("#submit-btn");
 
     const mailtoFallback = (d) => {
-      const subject = `Запрос с сайта: ${d.get("type")}`;
+      const [fName, fContact, fType] = t.fields;
       const body =
-        `Имя: ${d.get("name")}\n` +
-        `Контакт: ${d.get("contact")}\n` +
-        `Формат: ${d.get("type")}\n\n` +
-        `${d.get("message")}`;
+        `${fName}: ${d.get("name")}\n${fContact}: ${d.get("contact")}\n${fType}: ${d.get("type")}\n\n${d.get("message")}`;
       location.href =
-        "mailto:roucke@mail.ru?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        `mailto:${EMAIL}?subject=` + encodeURIComponent(`${t.subject}: ${d.get("type")}`) + "&body=" + encodeURIComponent(body);
     };
     const setStatus = (text, kind) => {
       status.textContent = text;
@@ -93,8 +158,9 @@
       const d = new FormData(form);
       const payload = Object.fromEntries(d.entries());
       payload.started_at = startedAt;
+      payload.lang = LANG;
       btn.disabled = true;
-      setStatus("Отправляю…");
+      setStatus(t.sending);
       try {
         const r = await fetch("/api/lead", {
           method: "POST",
@@ -104,15 +170,14 @@
         const res = await r.json().catch(() => ({}));
         if (r.ok && res.ok) {
           form.reset();
-          setStatus("Спасибо! Заявка у меня, отвечу в течение дня.", "ok");
+          setStatus(t.sent, "ok");
         } else if (r.status === 422) {
-          setStatus("Проверьте поля: " + (res.error || "ошибка в форме"), "err");
+          setStatus(t.invalid, "err");
         } else {
           throw new Error(res.error || r.status);
         }
       } catch (err) {
-        // функция недоступна (локальный просмотр, сбой Telegram) — открываем почту
-        setStatus("Не получилось отправить напрямую — открываю почту с готовым письмом.", "err");
+        setStatus(t.fallback, "err");
         mailtoFallback(d);
       } finally {
         btn.disabled = false;
@@ -120,7 +185,6 @@
     });
   }
 
-  // Год в футере
   const y = document.querySelector("#year");
   if (y) y.textContent = new Date().getFullYear();
 })();

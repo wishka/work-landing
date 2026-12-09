@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Andrew Kancev, Data Engineer</title>
+  <meta name="description" content="Get in touch with Andrew Kancev, Senior Data Engineer: email, phone, GitHub, or a short project request that goes straight to Telegram.">
+  <meta name="author" content="Andrew Kancev">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="canonical" href="https://work-landing-two.vercel.app/en/contacts.html">
+  <link rel="alternate" hreflang="ru" href="https://work-landing-two.vercel.app/contacts.html">
+  <link rel="alternate" hreflang="en" href="https://work-landing-two.vercel.app/en/contacts.html">
+  <link rel="alternate" hreflang="ja" href="https://work-landing-two.vercel.app/ja/contacts.html">
+  <link rel="alternate" hreflang="x-default" href="https://work-landing-two.vercel.app/contacts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kancev.data">
+  <meta property="og:title" content="Contact — Andrew Kancev, Data Engineer">
+  <meta property="og:description" content="Get in touch with Andrew Kancev, Senior Data Engineer: email, phone, GitHub, or a short project request that goes straight to Telegram.">
+  <meta property="og:url" content="https://work-landing-two.vercel.app/en/contacts.html">
+  <meta property="og:image" content="https://work-landing-two.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./">kancev<span>.</span>data</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav">
+        <li><a href="./">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contacts.html" aria-current="page" class="active">Contact</a></li>
+      </ul>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../contacts.html" hreflang="ru" lang="ru" title="Русский" data-lang="ru">RU</a>
+        <a href="contacts.html" hreflang="en" lang="en" title="English" aria-current="true" class="active" data-lang="en">EN</a>
+        <a href="../ja/contacts.html" hreflang="ja" lang="ja" title="日本語" data-lang="ja">JA</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+    <section class="hero" style="padding-bottom:24px">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's <em>talk</em> about your data</h1>
+        <p class="lead"><span class="status-dot"></span>Open to projects and job offers. I usually reply within a day (Yerevan, UTC+4).</p>
+      </div>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="wrap grid g2" style="align-items:start">
+        <ul class="contact-list reveal">
+          <li>
+            <a href="mailto:roucke013@gmail.com">
+              <span><span class="k">email</span><br><span class="v">roucke013@gmail.com</span></span>
+              <button class="copy" data-copy="roucke013@gmail.com">copy</button>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+79382941411">
+              <span><span class="k">phone</span><br><span class="v">+7 (938) 294-14-11</span></span>
+              <button class="copy" data-copy="+79382941411">copy</button>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/wishka" target="_blank" rel="noopener">
+              <span><span class="k">github</span><br><span class="v">github.com/wishka</span></span>
+              <span class="mono muted">↗</span>
+            </a>
+          </li>
+          <li>
+            <div class="row">
+              <span><span class="k">location</span><br><span class="v">Yerevan, Armenia</span></span>
+              <span class="mono muted" style="font-size:13px">relocation · remote</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="card reveal">
+          <h3 style="margin-bottom:16px">Quick request</h3>
+          <form id="contact-form">
+            <label>Your name
+              <input name="name" required placeholder="Name, company">
+            </label>
+            <label>How to reach you
+              <input name="contact" required placeholder="Email, Telegram or phone">
+            </label>
+            <label>Type
+              <select name="type" id="type">
+                <option value="Аудит данных" data-key="audit">Data audit</option>
+                <option value="Пайплайн под ключ" data-key="project">Turnkey pipeline</option>
+                <option value="Инженер в команду" data-key="team">Engineer for your team</option>
+                <option value="Вакансия / найм" data-key="hire">Job offer / hiring</option>
+                <option value="Другое" data-key="other">Other</option>
+              </select>
+            </label>
+            <label>Your task
+              <textarea name="message" required placeholder="What data, where it comes from, what should happen to it, and by when"></textarea>
+            </label>
+            <!-- honeypot: hidden from people, only bots fill it in -->
+            <label class="hp" aria-hidden="true">Website
+              <input name="website" tabindex="-1" autocomplete="off">
+            </label>
+            <button class="btn primary" type="submit" id="submit-btn">Send request →</button>
+            <p class="form-status muted" id="form-status" role="status" aria-live="polite">Your request goes straight to my Telegram.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Andrew Kancev</span>
+      <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

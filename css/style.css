@@ -342,3 +342,38 @@ table.data tbody tr.selected { background: rgba(79,209,165,.07); box-shadow: ins
 .form-status.ok { color: var(--accent); }
 .form-status.err { color: var(--warn); }
 button:disabled { opacity: .6; cursor: progress; }
+
+/* ---------- i18n ---------- */
+.site-header .nav { margin-left: auto; }
+.lang-switch {
+  display: flex; margin-left: 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  font-family: var(--mono); font-size: 12px;
+}
+.lang-switch a { padding: 6px 9px; color: var(--muted); }
+.lang-switch a + a { border-left: 1px solid var(--line); }
+.lang-switch a:hover { color: var(--text); background: var(--bg-2); text-decoration: none; }
+.lang-switch a.active { color: var(--bg); background: var(--text); }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 20; background: var(--accent); color: #06231a; padding: 8px 12px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+
+/* японский: латиница из Manrope, кана и кандзи — из системного шрифта */
+:lang(ja) body, body:lang(ja) {
+  font-family: "Manrope", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  line-break: strict; word-break: normal; overflow-wrap: anywhere;
+}
+:lang(ja) h1 { letter-spacing: 0; line-height: 1.25; max-width: 18em; }
+:lang(ja) .lead { line-height: 1.85; }
+
+.lang-hint {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30; max-width: 340px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4); font-size: 14px; display: flex; gap: 12px; align-items: center;
+}
+.lang-hint button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; }
+
+@media (max-width: 680px) {
+  .site-header .nav { margin-left: 0; }
+  .lang-switch { margin-left: auto; margin-right: 10px; }
+  .burger { order: 3; }
+}

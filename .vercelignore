@@ -1,5 +1,8 @@
 tests/
 src/
 tools/
+server/
+Dockerfile
+.dockerignore
 README.md
 .idea/

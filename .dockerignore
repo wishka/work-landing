@@ -1,0 +1,9 @@
+.git
+.idea
+.vercel
+src
+tools
+tests
+**/__pycache__
+.pytest_cache
+README.md

@@ -1,0 +1,66 @@
+"""Сервер для Timeweb: статика, 404, заявки. python3 -m pytest -q tests"""
+
+import http.client
+import json
+import os
+import pathlib
+import sys
+import threading
+from http.server import ThreadingHTTPServer
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+os.environ["PUBLIC_DIR"] = str(ROOT)
+sys.path.insert(0, str(ROOT / "server"))
+import app  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def port():
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), app.SiteHandler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield httpd.server_address[1]
+    httpd.shutdown()
+
+
+def req(port, method, path, body=None, headers=None):
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    c.request(method, path, body=body, headers=headers or {})
+    r = c.getresponse()
+    return r.status, dict(r.getheaders()), r.read()
+
+
+def test_pages(port):
+    for path in ["/", "/projects.html", "/en/", "/ja/contacts.html", "/sitemap.xml", "/css/style.css"]:
+        status, headers, body = req(port, "GET", path)
+        assert status == 200, path
+        assert "Cache-Control" in headers
+
+
+def test_dir_without_slash_redirects(port):
+    status, headers, _ = req(port, "GET", "/en")
+    assert status == 301 and headers["Location"].endswith("/en/")
+
+
+def test_404_page_and_no_listing(port):
+    status, _, body = req(port, "GET", "/nope.html")
+    assert status == 404 and b"Page not found" in body
+    status, _, _ = req(port, "GET", "/server/")
+    assert status == 404
+
+
+def test_health(port):
+    assert req(port, "GET", "/healthz")[0] == 200
+
+
+def test_lead_routes(port, monkeypatch):
+    sent = []
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(app.lead, "send_telegram", lambda text, token, chat: sent.append(text))
+    body = json.dumps({"name": "Иван", "contact": "@ivan", "type": "x", "message": "привет", "lang": "en"}).encode()
+    status, _, data = req(port, "POST", "/api/lead", body, {"Content-Type": "application/json"})
+    assert status == 200 and json.loads(data)["ok"] and "привет" in sent[0] and "en" in sent[0]
+    assert req(port, "GET", "/api/lead")[0] == 405
+    assert req(port, "POST", "/index.html", b"{}")[0] == 405

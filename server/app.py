@@ -1,0 +1,127 @@
+"""Сервер сайта для Timeweb Cloud Apps (деплой из Dockerfile) или любого VPS.
+
+Один процесс на стандартной библиотеке:
+  * раздаёт собранный статический сайт из PUBLIC_DIR (по умолчанию ./public);
+  * POST /api/lead — та же функция заявок, что и на Vercel (api/lead.py без изменений);
+  * GET /healthz — проверка живости.
+
+Перед ним стоит nginx платформы (TLS, сжатие), поэтому здесь только HTTP на PORT (8080).
+Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) ALLOWED_ORIGINS, PORT, PUBLIC_DIR.
+"""
+
+from __future__ import annotations
+
+import os
+import pathlib
+import sys
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = pathlib.Path(__file__).resolve().parent
+for candidate in (HERE, HERE.parent / "api"):  # в контейнере lead.py лежит рядом, в репозитории — в api/
+    if (candidate / "lead.py").exists():
+        sys.path.insert(0, str(candidate))
+        break
+import lead  # noqa: E402
+
+PUBLIC_DIR = pathlib.Path(os.environ.get("PUBLIC_DIR", HERE / "public")).resolve()
+API_PATH = "/api/lead"
+
+CACHE = {
+    ".html": "no-cache",
+    ".xml": "no-cache",
+    ".txt": "no-cache",
+    ".css": "public, max-age=3600",
+    ".js": "public, max-age=3600",
+    ".png": "public, max-age=86400",
+    ".svg": "public, max-age=86400",
+}
+
+
+class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
+    """Статика из SimpleHTTPRequestHandler + обработчик заявок из lead.handler."""
+
+    server_version = "kancev-site"
+    sys_version = ""
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".svg": "image/svg+xml"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
+
+    def _route(self) -> str:
+        return self.path.split("?", 1)[0]
+
+    # ---------- маршруты ----------
+    def do_GET(self) -> None:  # noqa: N802
+        route = self._route()
+        if route == "/healthz":
+            self._plain(200, b"ok")
+        elif route == API_PATH:
+            lead.handler.do_GET(self)
+        else:
+            SimpleHTTPRequestHandler.do_GET(self)
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        SimpleHTTPRequestHandler.do_HEAD(self)
+
+    def do_POST(self) -> None:  # noqa: N802
+        if self._route() == API_PATH:
+            lead.handler.do_POST(self)
+        else:
+            self.send_error(405)
+
+    def do_OPTIONS(self) -> None:  # noqa: N802
+        if self._route() == API_PATH:
+            lead.handler.do_OPTIONS(self)
+        else:
+            self.send_error(405)
+
+    # ---------- детали ----------
+    def _plain(self, status: int, body: bytes) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def list_directory(self, path):  # без листинга каталогов
+        self.send_error(404)
+        return None
+
+    def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("X-Frame-Options", "DENY")
+        if self.command in ("GET", "HEAD") and self._route() != API_PATH:
+            ext = pathlib.Path(self._route()).suffix or ".html"
+            self.send_header("Cache-Control", CACHE.get(ext, "public, max-age=3600"))
+        super().end_headers()
+
+    def send_error(self, code, message=None, explain=None):
+        """404 — своя страница, остальные ошибки — стандартные."""
+        page = PUBLIC_DIR / "404.html"
+        if code == 404 and self.command in ("GET", "HEAD") and page.exists():
+            body = page.read_bytes()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if self.command == "GET":
+                self.wfile.write(body)
+            return
+        super().send_error(code, message, explain)
+
+    def log_message(self, fmt, *args) -> None:  # в stdout — его показывают логи платформы
+        sys.stdout.write(f"{self.address_string()} {fmt % args}\n")
+
+
+def main() -> None:
+    port = int(os.environ.get("PORT", "8080"))
+    if not (PUBLIC_DIR / "index.html").exists():
+        raise SystemExit(f"index.html не найден в {PUBLIC_DIR}")
+    httpd = ThreadingHTTPServer(("0.0.0.0", port), SiteHandler)
+    print(f"serving {PUBLIC_DIR} on :{port}", flush=True)
+    httpd.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

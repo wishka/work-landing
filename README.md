@@ -38,6 +38,19 @@ python3 -m http.server 8000      # http://localhost:8000
 Без Vercel форма не найдёт `/api/lead` и откроет почтовый клиент с готовым письмом — это запасной путь.
 Чтобы проверить функцию локально: `npm i -g vercel && vercel dev`.
 
+## Деплой на Timeweb Cloud (Apps, из Dockerfile)
+
+В корне лежит `Dockerfile`: один контейнер раздаёт сайт и обрабатывает заявки (`server/app.py` + та же `api/lead.py`, без зависимостей).
+
+1. **Apps → Создать → Dockerfile**, подключить GitHub-репозиторий `work-landing`, ветка `main`, автодеплой включён.
+2. Переменные окружения: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+3. Порт берётся из `EXPOSE 8080`, отдельно указывать не нужно. Проверка живости: `/healthz`.
+4. После деплоя: **Домены** приложения → добавить свой домен (и `www`), в DNS домена — запись, которую покажет панель. SSL Let's Encrypt выпускается автоматически.
+5. Поменять `SITE` в `tools/build.py` на новый адрес, `python3 tools/build.py`, закоммитить.
+
+Локально так же: `docker build -t site . && docker run -p 8080:8080 -e TELEGRAM_BOT_TOKEN=… -e TELEGRAM_CHAT_ID=… site`
+или без Docker: `PUBLIC_DIR=. python3 server/app.py`.
+
 ## Деплой на Vercel
 
 1. Запушить репозиторий на GitHub и импортировать его на [vercel.com/new](https://vercel.com/new). Framework Preset — **Other**, сборка не нужна.

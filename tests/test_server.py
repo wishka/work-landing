@@ -64,3 +64,14 @@ def test_lead_routes(port, monkeypatch):
     assert status == 200 and json.loads(data)["ok"] and "привет" in sent[0] and "en" in sent[0]
     assert req(port, "GET", "/api/lead")[0] == 405
     assert req(port, "POST", "/index.html", b"{}")[0] == 405
+
+
+def test_canonical_host_redirects(port, monkeypatch):
+    monkeypatch.setattr(app, "CANONICAL_HOST", "prismx.ru")
+    for host in ["www.prismx.ru", "wishka-work-landing-b578.twc1.net"]:
+        status, headers, _ = req(port, "GET", "/en/pricing.html?x=1", headers={"Host": host})
+        assert status == 301 and headers["Location"] == "https://prismx.ru/en/pricing.html?x=1"
+    # основной домен, внутренние имена и проверка живости — без переадресации
+    assert req(port, "GET", "/", headers={"Host": "prismx.ru"})[0] == 200
+    assert req(port, "GET", "/", headers={"Host": "10.0.0.5:8080"})[0] == 200
+    assert req(port, "GET", "/healthz", headers={"Host": "x.twc1.net"})[0] == 200

@@ -6,7 +6,7 @@
   * GET /healthz — проверка живости.
 
 Перед ним стоит nginx платформы (TLS, сжатие), поэтому здесь только HTTP на PORT (8080).
-Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) ALLOWED_ORIGINS, PORT, PUBLIC_DIR.
+Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) CANONICAL_HOST, ALLOWED_ORIGINS, PORT, PUBLIC_DIR.
 """
 
 from __future__ import annotations
@@ -25,6 +25,9 @@ import lead  # noqa: E402
 
 PUBLIC_DIR = pathlib.Path(os.environ.get("PUBLIC_DIR", HERE / "public")).resolve()
 API_PATH = "/api/lead"
+# Основной домен: на него 301-переадресуются www.* и технический *.twc1.net.
+# Другие имена (внутренние проверки платформы, localhost) не трогаем — так не будет петли.
+CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip().lower()
 
 CACHE = {
     ".html": "no-cache",
@@ -50,9 +53,24 @@ class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
     def _route(self) -> str:
         return self.path.split("?", 1)[0]
 
+    def _redirect_host(self) -> bool:
+        """www.prismx.ru и …twc1.net → https://prismx.ru с тем же путём."""
+        if not CANONICAL_HOST:
+            return False
+        host = (self.headers.get("Host") or "").split(":", 1)[0].strip().lower()
+        if host == f"www.{CANONICAL_HOST}" or host.endswith(".twc1.net"):
+            self.send_response(301)
+            self.send_header("Location", f"https://{CANONICAL_HOST}{self.path}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        return False
+
     # ---------- маршруты ----------
     def do_GET(self) -> None:  # noqa: N802
         route = self._route()
+        if route != "/healthz" and self._redirect_host():
+            return
         if route == "/healthz":
             self._plain(200, b"ok")
         elif route == API_PATH:
@@ -61,6 +79,8 @@ class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
             SimpleHTTPRequestHandler.do_GET(self)
 
     def do_HEAD(self) -> None:  # noqa: N802
+        if self._route() != "/healthz" and self._redirect_host():
+            return
         SimpleHTTPRequestHandler.do_HEAD(self)
 
     def do_POST(self) -> None:  # noqa: N802

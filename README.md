@@ -1,7 +1,7 @@
 # kancev.data — личный сайт
 
 Статический сайт на трёх языках (русский, английский, японский) из 5 страниц и одна функция на Python для Vercel.
-Адрес: https://work-landing-two.vercel.app
+Адрес: https://prismx.ru (хостинг — Timeweb Cloud Apps; старый адрес на Vercel переадресует сюда)
 
 ## Как править
 

@@ -22,7 +22,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 
-SITE = "https://work-landing-two.vercel.app"
+SITE = "https://prismx.ru"
 GITHUB = "https://github.com/wishka"
 EMAIL = "roucke013@gmail.com"
 PAGES = ["index", "projects", "demo", "pricing", "contacts"]

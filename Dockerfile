@@ -5,7 +5,8 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PORT=8080 \
-    PUBLIC_DIR=/app/public
+    PUBLIC_DIR=/app/public \
+    CANONICAL_HOST=prismx.ru
 
 WORKDIR /app
 

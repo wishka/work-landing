@@ -1,0 +1,128 @@
+<!--
+title: 라이브 데모: MOEX 데이터 웨어하우스 — PrismX
+description: 모스크바 거래소 시장 데이터와 뉴스 웨어하우스 위의 라이브 대시보드: Python 수집, dbt 스타 스키마, Snowflake/DuckDB, 매 거래일 갱신.
+scripts: js/demo.js
+-->
+<main>
+    <section class="hero" style="padding-bottom:16px">
+      <div class="wrap">
+        <p class="eyebrow">라이브 데모 · 매 거래일 갱신</p>
+        <h1><em>MOEX</em> 시장 데이터·뉴스 웨어하우스</h1>
+        <p class="lead">PrismX의 오픈소스 프로젝트입니다. 거래소 API와 RSS에서 Python으로 수집하고, 테스트된 dbt 스타 스키마를 갖추었으며, GitHub Actions로 매일 실행됩니다. 아래의 모든 내용은 웨어하우스의 데이터 마트에서 읽어 옵니다.</p>
+        <div class="status-line" id="status"><span>데이터 불러오는 중…</span></div>
+        <div class="btns">
+          <a class="btn primary" id="docs-link" href="https://wishka.github.io/moex-dwh/docs/" target="_blank" rel="noopener">dbt docs·모델 계보 ↗</a>
+          <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">GitHub 코드 ↗</a>
+        </div>
+        <div class="pipeline" aria-label="파이프라인 구성">
+          <span class="node">MOEX ISS · RSS</span><span class="arrow"></span>
+          <span class="node">raw</span><span class="arrow"></span>
+          <span class="node">staging</span><span class="arrow"></span>
+          <span class="node">marts</span><span class="arrow"></span>
+          <span class="node on">이 대시보드 ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboard">
+      <section>
+        <div class="wrap grid g4" id="tiles"></div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>동일 가중 바스켓 지수</h3>
+                <div class="sub">블루칩 16종목, 시작일 기준 100 · 마트 <span class="mono">mart_market_daily</span></div>
+              </div>
+              <div class="seg" id="range" role="group" aria-label="기간">
+                <button data-days="30">1개월</button><button data-days="91">3개월</button><button data-days="182">6개월</button><button data-days="365" class="active">1년</button>
+              </div>
+            </div>
+            <div class="chart" id="index-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>종목</h3>
+                <div class="sub">행을 클릭하면 아래에 주가 차트가 표시됩니다 · 마트 <span class="mono">mart_security_overview</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="overview">
+                <thead>
+                  <tr>
+                    <th data-key="secid">종목</th>
+                    <th data-key="sector">섹터</th>
+                    <th data-key="close_price">가격, ₽</th>
+                    <th data-key="return_1d">1일</th>
+                    <th data-key="return_1m">1개월</th>
+                    <th data-key="return_ytd" class="sorted">연초 대비</th>
+                    <th data-key="volatility_30d">변동성</th>
+                    <th data-key="dividend_yield_ltm">배당 12개월</th>
+                    <th data-key="news_mentions_7d">뉴스 7일</th>
+                    <th>3개월</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3 id="price-title">주가</h3>
+                <div class="sub">종가, ₽ · 팩트 <span class="mono">fct_daily_prices</span> (증분)</div>
+              </div>
+            </div>
+            <div class="chart" id="price-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap grid g2" style="align-items:start">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>기업 뉴스</h3>
+                <div class="sub">인테르팍스와 RBC(헤드라인은 러시아어), 언급은 dbt 정규식으로 추출</div>
+              </div>
+            </div>
+            <ul class="news-list" id="news"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">작동 방식</h3>
+            <ul class="project" style="list-style:none;display:grid;gap:10px">
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">수집:</b> 외부 라이브러리 없는 Python, MOEX ISS 페이지 단위 수집, 재시도, 마지막 날짜부터 증분 적재.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">모델:</b> Kimball 방식 staging → intermediate → marts, 스냅샷 기반 SCD2 참조 데이터, 증분 가격 팩트.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">품질:</b> 고유성·관계·범위·소스 신선도 테스트 — 최근 실행 결과는 페이지 상단에 있습니다.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">웨어하우스:</b> 모델은 Snowflake용이며, 공개 데모는 같은 모델을 DuckDB에서 실행하고 방언 차이는 매크로로 처리합니다.</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">오케스트레이션:</b> 평일 모스크바 시간 19:20 GitHub Actions 실행, Airflow DAG 포함.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="empty" hidden>
+      <div class="wrap">
+        <div class="card empty">
+          <h3>아직 데이터가 공개되지 않았습니다</h3>
+          <p>파이프라인이 처음 실행된 후 데이터 마트가 공개됩니다. 그동안 <a href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">프로젝트 코드</a>를 살펴보세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>

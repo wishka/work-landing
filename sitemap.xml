@@ -2,137 +2,304 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://prismx.ru/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/"/>
   </url>
   <url>
     <loc>https://prismx.ru/en/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/"/>
   </url>
   <url>
     <loc>https://prismx.ru/ja/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/ko/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/zh/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/"/>
   </url>
   <url>
     <loc>https://prismx.ru/projects.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/en/projects.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/ja/projects.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/ko/projects.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/zh/projects.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/demo.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/demo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/demo.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/demo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/demo.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/en/demo.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/demo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/demo.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/demo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/demo.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/ja/demo.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/demo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/demo.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/demo.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/ko/demo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/demo.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/zh/demo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/demo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/demo.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/pricing.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/pricing.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/en/pricing.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/pricing.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/ja/pricing.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/ko/pricing.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/zh/pricing.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/pricing.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/contacts.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/contacts.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/en/contacts.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/contacts.html"/>
   </url>
   <url>
     <loc>https://prismx.ru/ja/contacts.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/contacts.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/contacts.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/ko/contacts.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/contacts.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/zh/contacts.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/contacts.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://prismx.ru/hy/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/en/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://prismx.ru/hy/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://prismx.ru/hy/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://prismx.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prismx.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://prismx.ru/hy/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prismx.ru/privacy.html"/>
   </url>
 </urlset>

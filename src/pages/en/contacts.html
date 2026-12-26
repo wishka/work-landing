@@ -1,13 +1,13 @@
 <!--
-title: Contact — Andrew Kancev, Data Engineer
-description: Get in touch with Andrew Kancev, Senior Data Engineer: email, phone, GitHub, or a short project request that goes straight to Telegram.
+title: Contact PrismX — request a data platform review
+description: Contact PrismX for a free 30-minute review of your data platform or an estimate for a data warehouse, streaming or RAG project. We reply within one business day.
 -->
 <main>
     <section class="hero" style="padding-bottom:24px">
       <div class="wrap">
         <p class="eyebrow">Contact</p>
-        <h1>Let's <em>talk</em> about your data</h1>
-        <p class="lead"><span class="status-dot"></span>Open to projects and job offers. I usually reply within a day (Yerevan, UTC+4).</p>
+        <h1>Tell us about your project</h1>
+        <p class="lead" style="margin-top:24px"><span class="status-dot"></span>We're taking on new projects. We reply within one business day and suggest a time for a free review.</p>
       </div>
     </section>
 
@@ -34,41 +34,76 @@ description: Get in touch with Andrew Kancev, Senior Data Engineer: email, phone
           </li>
           <li>
             <div class="row">
-              <span><span class="k">location</span><br><span class="v">Yerevan, Armenia</span></span>
-              <span class="mono muted" style="font-size:13px">relocation · remote</span>
+              <span><span class="k">where we are</span><br><span class="v">Yerevan · working remotely</span></span>
+              <span class="mono muted" style="font-size:13px">RU · EN</span>
             </div>
           </li>
         </ul>
 
-        <div class="card reveal">
-          <h3 style="margin-bottom:16px">Quick request</h3>
-          <form id="contact-form">
-            <label>Your name
-              <input name="name" required placeholder="Name, company">
+        <div class="card reveal" id="lead-card">
+          <h3 style="margin-bottom:16px">Request in one minute</h3>
+          <form id="contact-form" novalidate>
+            <fieldset class="opts">
+              <legend>What you need</legend>
+              <label class="opt"><input type="radio" name="type" value="Бесплатный разбор / аудит" data-key="audit" checked><span>Review or audit</span></label>
+              <label class="opt"><input type="radio" name="type" value="Платформа под ключ" data-key="project"><span>Turnkey platform</span></label>
+              <label class="opt"><input type="radio" name="type" value="Данные для AI" data-key="ai"><span>Data for AI / RAG</span></label>
+              <label class="opt"><input type="radio" name="type" value="Сопровождение" data-key="support"><span>Support</span></label>
+              <label class="opt"><input type="radio" name="type" value="Усиление команды" data-key="team"><span>Team augmentation</span></label>
+              <label class="opt"><input type="radio" name="type" value="Хочу в команду PrismX" data-key="join"><span>Join the team</span></label>
+              <label class="opt"><input type="radio" name="type" value="Другое" data-key="other"><span>Other</span></label>
+            </fieldset>
+            <label>Task
+              <textarea name="message" required maxlength="3000" placeholder="A couple of sentences: what data, where it comes from, what should happen to it and by when"></textarea>
             </label>
-            <label>How to reach you
-              <input name="contact" required placeholder="Email, Telegram or phone">
-            </label>
-            <label>Type
-              <select name="type" id="type">
-                <option value="Аудит данных" data-key="audit">Data audit</option>
-                <option value="Пайплайн под ключ" data-key="project">Turnkey pipeline</option>
-                <option value="Инженер в команду" data-key="team">Engineer for your team</option>
-                <option value="Вакансия / найм" data-key="hire">Job offer / hiring</option>
-                <option value="Другое" data-key="other">Other</option>
-              </select>
-            </label>
-            <label>Your task
-              <textarea name="message" required placeholder="What data, where it comes from, what should happen to it, and by when"></textarea>
-            </label>
-            <!-- honeypot: hidden from people, only bots fill it in -->
+            <div class="brief-row">
+              <label>Your name
+                <input name="name" autocomplete="name" maxlength="120" placeholder="Optional">
+              </label>
+              <label>Where to reply
+                <input name="contact" required autocomplete="email" maxlength="160" placeholder="Email, @telegram or phone">
+              </label>
+            </div>
+            <fieldset class="opts">
+              <legend>Preferred channel</legend>
+              <label class="opt sm"><input type="radio" name="channel" value="Любой" checked><span>Any</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Почта"><span>Email</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Звонок"><span>Call</span></label>
+            </fieldset>
+            <details class="more">
+              <summary>Timeline and budget — if you already know</summary>
+              <div class="brief-row">
+                <label>Timeline
+                  <select name="when">
+                  <option value="">Doesn't matter</option>
+                  <option value="Как можно скорее">As soon as possible</option>
+                  <option value="В течение месяца">Within a month</option>
+                  <option value="В течение квартала">This quarter</option>
+                  <option value="Пока присматриваемся">Just exploring</option>
+                  </select>
+                </label>
+                <label>Budget
+                  <select name="budget">
+                  <option value="">Not sure yet</option>
+                  <option value="до $10k">Under $10k</option>
+                  <option value="$10k – 30k">$10k – 30k</option>
+                  <option value="$30k – 100k">$30k – 100k</option>
+                  <option value="больше $100k">Over $100k</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+            <!-- honeypot: поле скрыто от людей, его заполняют только боты -->
             <label class="hp" aria-hidden="true">Website
               <input name="website" tabindex="-1" autocomplete="off">
             </label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that [FULL NAME], sole proprietor (Republic of Armenia), may process the data from this form to reply to my request, including forwarding it via Telegram. Details in the <a href="privacy.html">privacy policy</a>.</span></label>
             <button class="btn primary" type="submit" id="submit-btn">Send request →</button>
-            <p class="form-status muted" id="form-status" role="status" aria-live="polite">Your request goes straight to my Telegram.</p>
+            <p class="form-status muted" id="form-status" role="status" aria-live="polite">We reply within one business day. Your task draft is kept in your browser; contacts are not.</p>
           </form>
         </div>
       </div>
     </section>
-  </main>
+</main>

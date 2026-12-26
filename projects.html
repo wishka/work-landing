@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Проекты — Андрей Канцев</title>
-  <meta name="description" content="Проекты Андрея Канцева: AI-платформа финансовой аналитики, антифрод банка, эскроу-платежи, хранилище на Snowflake.">
-  <meta name="author" content="Андрей Канцев">
-  <meta name="theme-color" content="#0e1116">
+  <title>Кейсы — PrismX | платформы данных для банков, платежей и AI</title>
+  <meta name="description" content="Кейсы PrismX: AI-платформа финансовой аналитики для банка, антифрод в реальном времени, эскроу-платежи и открытое хранилище данных Мосбиржи на dbt и Snowflake.">
+  <meta name="author" content="PrismX">
+  <meta name="theme-color" content="#07090F">
   <link rel="canonical" href="https://prismx.ru/projects.html">
   <link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html">
   <link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html">
   <link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html">
+  <link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html">
   <link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="kancev.data">
-  <meta property="og:title" content="Проекты — Андрей Канцев">
-  <meta property="og:description" content="Проекты Андрея Канцева: AI-платформа финансовой аналитики, антифрод банка, эскроу-платежи, хранилище на Snowflake.">
+  <meta property="og:site_name" content="PrismX">
+  <meta property="og:title" content="Кейсы — PrismX | платформы данных для банков, платежей и AI">
+  <meta property="og:description" content="Кейсы PrismX: AI-платформа финансовой аналитики для банка, антифрод в реальном времени, эскроу-платежи и открытое хранилище данных Мосбиржи на dbt и Snowflake.">
   <meta property="og:url" content="https://prismx.ru/projects.html">
   <meta property="og:image" content="https://prismx.ru/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,22 +25,22 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="./">kancev<span>.</span>data</a>
+      <a class="logo" href="./"><svg width="32" height="22" viewBox="0 0 34 24" aria-hidden="true"><path d="M10 2 L19 22 H1 Z" fill="none" stroke="#E9ECF5" stroke-width="1.8"/><path d="M15 11 L33 5" stroke="#8B7CFF" stroke-width="1.8"/><path d="M15.5 12.5 L33 12" stroke="#38D6E8" stroke-width="1.8"/><path d="M16 14 L33 19" stroke="#B7F34A" stroke-width="1.8"/></svg>PrismX</a>
       <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
       <ul class="nav">
-        <li><a href="./">О себе</a></li>
-        <li><a href="projects.html" aria-current="page" class="active">Проекты</a></li>
+        <li><a href="./">Главная</a></li>
+        <li><a href="projects.html" aria-current="page" class="active">Кейсы</a></li>
         <li><a href="demo.html">Демо</a></li>
         <li><a href="pricing.html">Цены</a></li>
         <li><a href="contacts.html">Контакты</a></li>
@@ -47,6 +49,8 @@
         <a href="projects.html" hreflang="ru" lang="ru" title="Русский" aria-current="true" class="active" data-lang="ru">RU</a>
         <a href="en/projects.html" hreflang="en" lang="en" title="English" data-lang="en">EN</a>
         <a href="ja/projects.html" hreflang="ja" lang="ja" title="日本語" data-lang="ja">JA</a>
+        <a href="ko/projects.html" hreflang="ko" lang="ko" title="한국어" data-lang="ko">KO</a>
+        <a href="zh/projects.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lang="zh">ZH</a>
       </nav>
     </div>
   </header>
@@ -54,9 +58,9 @@
 <main id="main">
     <section class="hero" style="padding-bottom:24px">
       <div class="wrap">
-        <p class="eyebrow">Проекты</p>
+        <p class="eyebrow">Кейсы</p>
         <h1>Продакшн, а не <em>пет-проекты</em></h1>
-        <p class="lead">Платформы, которые работают с реальными деньгами и чувствительными данными клиентов. Названия заказчиков скрыты по NDA.</p>
+        <p class="lead">Платформы, которые работают с реальными деньгами и чувствительными данными клиентов. Проекты команды и основателя PrismX; названия заказчиков скрыты по NDA.</p>
       </div>
     </section>
 
@@ -135,7 +139,7 @@
           </article>
 
           <article class="card project reveal" data-tags="dwh">
-            <div class="meta"><span class="client">Личный проект</span><span>2026</span></div>
+            <div class="meta"><span class="client">Открытый проект</span><span>2026</span></div>
             <h3>MOEX DWH — хранилище рыночных данных и новостей</h3>
             <p class="muted">Открытый проект: котировки, дивиденды и новости Мосбиржи каждый торговый день проходят путь от API до дашборда.</p>
             <ul>
@@ -159,7 +163,7 @@
         <div class="card reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
           <div>
             <h3>Похожая задача?</h3>
-            <p>Расскажите, какие у вас данные и что с ними должно происходить — отвечу с оценкой.</p>
+            <p>Расскажите, какие у вас данные и что с ними должно происходить — ответим с оценкой.</p>
           </div>
           <a class="btn primary" href="contacts.html">Написать →</a>
         </div>
@@ -169,7 +173,9 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© <span id="year">2026</span> Андрей Канцев</span>
+      <span>© <span id="year">2026</span> PrismX · ИП [ФИО], Армения · ИНН (ՀՎՀՀ) [номер]</span>
+      <a href="mailto:roucke013@gmail.com">roucke013@gmail.com</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
       <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
     </div>
   </footer>

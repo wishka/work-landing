@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "api"))
 import lead  # noqa: E402
 
-GOOD = {"name": "Иван", "contact": "@ivan", "type": "Аудит данных", "message": "Нужен аудит DWH"}
+GOOD = {"name": "Иван", "contact": "@ivan", "type": "Аудит данных", "message": "Нужен аудит DWH", "consent": "yes"}
 
 
 def test_validate_ok_and_normalizes_spaces():
@@ -19,7 +19,7 @@ def test_validate_ok_and_normalizes_spaces():
     assert out["name"] == "Иван Петров"
 
 
-@pytest.mark.parametrize("field", ["name", "contact", "message"])
+@pytest.mark.parametrize("field", ["contact", "message"])
 def test_required_fields(field):
     with pytest.raises(lead.ValidationError):
         lead.validate({**GOOD, field: "  "})
@@ -94,3 +94,14 @@ def test_not_configured(monkeypatch):
     h = FakeHandler(b"{}", {"Content-Length": "2"})
     h.do_POST()
     assert h.status == 503
+
+
+def test_consent_required():
+    with pytest.raises(lead.ValidationError, match="consent"):
+        lead.validate({**GOOD, "consent": ""})
+
+
+def test_name_is_optional_and_render_has_all_fields():
+    out = lead.validate({**GOOD, "name": "", "channel": "WhatsApp", "when": "В течение месяца", "budget": "до 500 тыс."})
+    text = lead.render(out)
+    assert "WhatsApp" in text and "В течение месяца" in text and "до 500 тыс." in text

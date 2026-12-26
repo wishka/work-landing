@@ -1,0 +1,128 @@
+<!--
+title: 实时演示：MOEX 数据仓库 — PrismX
+description: 基于莫斯科交易所市场数据和新闻数据仓库的实时仪表盘：Python 采集、dbt 星型模型、Snowflake/DuckDB，每个交易日更新。
+scripts: js/demo.js
+-->
+<main>
+    <section class="hero" style="padding-bottom:16px">
+      <div class="wrap">
+        <p class="eyebrow">实时演示 · 每个交易日更新</p>
+        <h1><em>MOEX</em> 市场数据与新闻数据仓库</h1>
+        <p class="lead">PrismX 的开源项目：用 Python 从交易所 API 和 RSS 采集数据，带测试的 dbt 星型模型，在 GitHub Actions 中每日运行。下面的所有内容都读取自数据仓库的数据集市。</p>
+        <div class="status-line" id="status"><span>正在加载数据…</span></div>
+        <div class="btns">
+          <a class="btn primary" id="docs-link" href="https://wishka.github.io/moex-dwh/docs/" target="_blank" rel="noopener">dbt docs 与模型血缘 ↗</a>
+          <a class="btn" href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">GitHub 代码 ↗</a>
+        </div>
+        <div class="pipeline" aria-label="管道结构">
+          <span class="node">MOEX ISS · RSS</span><span class="arrow"></span>
+          <span class="node">raw</span><span class="arrow"></span>
+          <span class="node">staging</span><span class="arrow"></span>
+          <span class="node">marts</span><span class="arrow"></span>
+          <span class="node on">本仪表盘 ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboard">
+      <section>
+        <div class="wrap grid g4" id="tiles"></div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>等权重篮子指数</h3>
+                <div class="sub">16 只蓝筹股，以起始日为 100 · 数据集市 <span class="mono">mart_market_daily</span></div>
+              </div>
+              <div class="seg" id="range" role="group" aria-label="期间">
+                <button data-days="30">1月</button><button data-days="91">3月</button><button data-days="182">6月</button><button data-days="365" class="active">1年</button>
+              </div>
+            </div>
+            <div class="chart" id="index-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>股票</h3>
+                <div class="sub">点击某一行，下方显示其股价图 · 数据集市 <span class="mono">mart_security_overview</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="overview">
+                <thead>
+                  <tr>
+                    <th data-key="secid">股票</th>
+                    <th data-key="sector">行业</th>
+                    <th data-key="close_price">价格, ₽</th>
+                    <th data-key="return_1d">1日</th>
+                    <th data-key="return_1m">1月</th>
+                    <th data-key="return_ytd" class="sorted">年初至今</th>
+                    <th data-key="volatility_30d">波动率</th>
+                    <th data-key="dividend_yield_ltm">近12月股息</th>
+                    <th data-key="news_mentions_7d">7日新闻</th>
+                    <th>3月</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3 id="price-title">股价</h3>
+                <div class="sub">收盘价, ₽ · 事实表 <span class="mono">fct_daily_prices</span> （增量）</div>
+              </div>
+            </div>
+            <div class="chart" id="price-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap grid g2" style="align-items:start">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h3>公司新闻</h3>
+                <div class="sub">国际文传电讯社和 RBC（标题为俄语）；提及关系由 dbt 正则匹配</div>
+              </div>
+            </div>
+            <ul class="news-list" id="news"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">工作原理</h3>
+            <ul class="project" style="list-style:none;display:grid;gap:10px">
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">采集：</b>无外部依赖的 Python，分页导出 MOEX ISS，重试，从最后日期增量加载。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">模型：</b>Kimball 风格的 staging → intermediate → marts，通过快照实现 SCD2 参考数据，增量价格事实表。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">质量：</b>唯一性、关联、取值范围和数据源新鲜度测试——最近一次运行的结果显示在页面顶部。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">数据仓库：</b>模型面向 Snowflake；公开演示在 DuckDB 上运行相同的模型，方言差异由宏处理。</li>
+              <li class="muted" style="font-size:15px"><b style="color:var(--text)">编排：</b>工作日莫斯科时间 19:20 由 GitHub Actions 运行；另附 Airflow DAG。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="empty" hidden>
+      <div class="wrap">
+        <div class="card empty">
+          <h3>数据尚未发布</h3>
+          <p>管道首次运行后会发布数据集市。在此之前，可以先看看 <a href="https://github.com/wishka/moex-dwh" target="_blank" rel="noopener">项目代码</a>。</p>
+        </div>
+      </div>
+    </section>
+  </main>

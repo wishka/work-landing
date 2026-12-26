@@ -15,7 +15,7 @@
 
   // ---------- язык ----------
   const LANG = (document.documentElement.lang || "ru").slice(0, 2);
-  const LOCALE = { ru: "ru-RU", en: "en-GB", ja: "ja-JP" }[LANG] || "ru-RU";
+  const LOCALE = { ru: "ru-RU", en: "en-GB", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN" }[LANG] || "ru-RU";
   const T = {
     ru: { noData: "Нет данных за период", updated: "обновлено", tradeDate: "торги на", warehouse: "хранилище", tests: "dbt-тесты",
           rows: "строк в факте дневных цен", up: "бумаг выросли за последний день", mentions: "упоминаний компаний в новостях",
@@ -26,6 +26,12 @@
     ja: { noData: "この期間のデータはありません", updated: "更新", tradeDate: "取引日", warehouse: "DWH", tests: "dbtテスト",
           rows: "日次価格ファクトの行数", up: "直近取引日に上昇した銘柄", mentions: "ニュースでの企業言及数",
           build: "dbt build 所要時間", sec: " 秒", price: "株価", noNews: "直近の言及はありません。", unavailable: "データはまだありません" },
+    ko: { noData: "이 기간의 데이터가 없습니다", updated: "갱신", tradeDate: "거래일", warehouse: "웨어하우스", tests: "dbt 테스트",
+          rows: "일별 가격 팩트 행 수", up: "최근 거래일 상승 종목", mentions: "뉴스 속 기업 언급 수",
+          build: "dbt build 소요 시간", sec: "초", price: "주가", noNews: "최근 언급이 없습니다.", unavailable: "아직 데이터가 없습니다" },
+    zh: { noData: "该期间没有数据", updated: "更新于", tradeDate: "交易日", warehouse: "数据仓库", tests: "dbt 测试",
+          rows: "日价格事实表行数", up: "最近交易日上涨的股票", mentions: "新闻中的公司提及次数",
+          build: "dbt build 耗时", sec: " 秒", price: "股价", noNews: "最近没有提及。", unavailable: "暂无数据" },
   }[LANG] || {};
   // Названия и секторы в данных — на русском; для других языков переводим здесь
   const NAMES = {
@@ -35,12 +41,22 @@
     ja: { SBER: "ズベルバンク", VTBR: "VTB銀行", MOEX: "モスクワ取引所", GAZP: "ガスプロム", LKOH: "ルクオイル", ROSN: "ロスネフチ",
           NVTK: "ノヴァテク", TATN: "タトネフチ", GMKN: "ノリリスク・ニッケル", PLZL: "ポリュス", CHMF: "セヴェルスターリ", ALRS: "アルロサ",
           YDEX: "ヤンデックス", MTSS: "MTS", MGNT: "マグニト", AFLT: "アエロフロート" },
+    ko: { SBER: "스베르방크", VTBR: "VTB 은행", MOEX: "모스크바 거래소", GAZP: "가스프롬", LKOH: "루코일", ROSN: "로스네프트",
+          NVTK: "노바텍", TATN: "타트네프트", GMKN: "노르니켈", PLZL: "폴류스", CHMF: "세베르스탈", ALRS: "알로사",
+          YDEX: "얀덱스", MTSS: "MTS", MGNT: "마그니트", AFLT: "아에로플로트" },
+    zh: { SBER: "俄罗斯联邦储蓄银行", VTBR: "俄罗斯外贸银行", MOEX: "莫斯科交易所", GAZP: "俄罗斯天然气工业", LKOH: "卢克石油", ROSN: "俄罗斯石油",
+          NVTK: "诺瓦泰克", TATN: "鞑靼石油", GMKN: "诺里尔斯克镍业", PLZL: "极地黄金", CHMF: "北方钢铁", ALRS: "阿尔罗萨",
+          YDEX: "Yandex", MTSS: "MTS", MGNT: "Magnit", AFLT: "俄罗斯航空" },
   };
   const SECTORS = {
     en: { "Финансы": "Financials", "Нефть и газ": "Oil & gas", "Металлы и добыча": "Metals & mining", "Технологии": "Technology",
           "Телеком": "Telecom", "Потребительский сектор": "Consumer", "Транспорт": "Transport" },
     ja: { "Финансы": "金融", "Нефть и газ": "石油・ガス", "Металлы и добыча": "金属・鉱業", "Технологии": "テクノロジー",
           "Телеком": "通信", "Потребительский сектор": "消費財", "Транспорт": "運輸" },
+    ko: { "Финансы": "금융", "Нефть и газ": "석유·가스", "Металлы и добыча": "금속·광업", "Технологии": "기술",
+          "Телеком": "통신", "Потребительский сектор": "소비재", "Транспорт": "운송" },
+    zh: { "Финансы": "金融", "Нефть и газ": "石油天然气", "Металлы и добыча": "金属与采矿", "Технологии": "科技",
+          "Телеком": "电信", "Потребительский сектор": "消费", "Транспорт": "交通运输" },
   };
   const nameOf = (o) => (NAMES[LANG] && NAMES[LANG][o.secid]) || o.name_ru || "";
   const sectorOf = (o) => (SECTORS[LANG] && SECTORS[LANG][o.sector]) || o.sector || "";

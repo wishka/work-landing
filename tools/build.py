@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка сайта: общий шаблон + страницы на трёх языках → готовые HTML, sitemap.xml, robots.txt.
+"""Сборка сайта PrismX: общий шаблон + страницы на пяти языках → готовые HTML, sitemap.xml, robots.txt.
 
     python3 tools/build.py          # собрать
     python3 tools/build.py --check  # проверить, что собранные файлы актуальны (для CI)
@@ -23,51 +23,78 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "pages"
 
 SITE = "https://prismx.ru"
+BRAND = "PrismX"
 GITHUB = "https://github.com/wishka"
 EMAIL = "roucke013@gmail.com"
-PAGES = ["index", "projects", "demo", "pricing", "contacts"]
+# Реквизиты для подвала: впишите свои после регистрации ИП в Армении (ՀՎՀՀ — армянский ИНН)
+LEGAL = "ИП [ФИО], Армения · ИНН (ՀՎՀՀ) [номер]"
+LEGAL_EN = "Sole proprietor [FULL NAME], Armenia · TIN [number]"
+LEGAL_HY = "Անհատ ձեռնարկատեր [ԱՆՈՒՆ ԱԶԳԱՆՈՒՆ], Հայաստան · ՀՎՀՀ [համար]"
+NAV = ["index", "projects", "demo", "pricing", "contacts"]
+PAGES = NAV + ["privacy"]
+PAGE_LANGS = {"privacy": ["ru", "en", "hy"]}  # политика конфиденциальности: русская, английская, армянская
 DEFAULT_LANG = "ru"
 
 LANGS = {
     "ru": {
-        "dir": "",
-        "label": "RU",
-        "title": "Русский",
-        "locale": "ru_RU",
-        "name": "Андрей Канцев",
-        "job": "Senior Data Engineer",
-        "nav": {"index": "О себе", "projects": "Проекты", "demo": "Демо", "pricing": "Цены", "contacts": "Контакты"},
-        "menu": "Меню",
-        "switch": "Язык",
-        "skip": "Перейти к содержанию",
+        "dir": "", "label": "RU", "title": "Русский", "html": "ru", "hreflang": "ru", "locale": "ru_RU",
+        "founder": "Андрей Канцев", "role": "Основатель, ведущий архитектор данных",
+        "nav": {"index": "Главная", "projects": "Кейсы", "demo": "Демо", "pricing": "Цены", "contacts": "Контакты"},
+        "menu": "Меню", "switch": "Язык", "skip": "Перейти к содержанию",
+        "privacy": "Политика конфиденциальности", "legal": LEGAL,
     },
     "en": {
-        "dir": "en/",
-        "label": "EN",
-        "title": "English",
-        "locale": "en_US",
-        "name": "Andrew Kancev",
-        "job": "Senior Data Engineer",
-        "nav": {"index": "About", "projects": "Projects", "demo": "Demo", "pricing": "Pricing", "contacts": "Contact"},
-        "menu": "Menu",
-        "switch": "Language",
-        "skip": "Skip to content",
+        "dir": "en/", "label": "EN", "title": "English", "html": "en", "hreflang": "en", "locale": "en_US",
+        "founder": "Andrew Kancev", "role": "Founder, lead data architect",
+        "nav": {"index": "Home", "projects": "Case studies", "demo": "Demo", "pricing": "Pricing", "contacts": "Contact"},
+        "menu": "Menu", "switch": "Language", "skip": "Skip to content",
+        "privacy": "Privacy policy", "legal": LEGAL_EN,
     },
     "ja": {
-        "dir": "ja/",
-        "label": "JA",
-        "title": "日本語",
-        "locale": "ja_JP",
-        "name": "アンドレイ・カンツェフ",
-        "job": "シニアデータエンジニア",
-        "nav": {"index": "プロフィール", "projects": "プロジェクト", "demo": "デモ", "pricing": "料金", "contacts": "お問い合わせ"},
-        "menu": "メニュー",
-        "switch": "言語",
-        "skip": "本文へスキップ",
+        "dir": "ja/", "label": "JA", "title": "日本語", "html": "ja", "hreflang": "ja", "locale": "ja_JP",
+        "founder": "アンドレイ・カンツェフ", "role": "創業者・リードデータアーキテクト",
+        "nav": {"index": "ホーム", "projects": "事例", "demo": "デモ", "pricing": "料金", "contacts": "お問い合わせ"},
+        "menu": "メニュー", "switch": "言語", "skip": "本文へスキップ",
+        "privacy": "プライバシーポリシー（英語）", "legal": LEGAL_EN,
+    },
+    "ko": {
+        "dir": "ko/", "label": "KO", "title": "한국어", "html": "ko", "hreflang": "ko", "locale": "ko_KR",
+        "founder": "안드레이 칸체프", "role": "창업자 · 리드 데이터 아키텍트",
+        "nav": {"index": "홈", "projects": "사례", "demo": "데모", "pricing": "요금", "contacts": "문의"},
+        "menu": "메뉴", "switch": "언어", "skip": "본문으로 건너뛰기",
+        "privacy": "개인정보 처리방침(영문)", "legal": LEGAL_EN,
+    },
+    "zh": {
+        "dir": "zh/", "label": "ZH", "title": "简体中文", "html": "zh-Hans", "hreflang": "zh-Hans", "locale": "zh_CN",
+        "founder": "安德烈·坎采夫", "role": "创始人 · 首席数据架构师",
+        "nav": {"index": "首页", "projects": "案例", "demo": "演示", "pricing": "价格", "contacts": "联系"},
+        "menu": "菜单", "switch": "语言", "skip": "跳到正文",
+        "privacy": "隐私政策（英文）", "legal": LEGAL_EN,
+    },
+    # Армянский — только для политики конфиденциальности: в общем переключателе языков его нет
+    "hy": {
+        "dir": "hy/", "label": "HY", "title": "Հայերեն", "html": "hy", "hreflang": "hy", "locale": "hy_AM",
+        "founder": "Անդրեյ Կանցև", "role": "Հիմնադիր, տվյալների առաջատար ճարտարապետ",
+        "nav": {"index": "Գլխավոր", "projects": "Նախագծեր", "demo": "Դեմո", "pricing": "Գներ", "contacts": "Կապ"},
+        "menu": "Ընտրացանկ", "switch": "Լեզու", "skip": "Անցնել բովանդակությանը",
+        "privacy": "Գաղտնիության քաղաքականություն", "legal": LEGAL_HY, "hidden": True,
     },
 }
+VISIBLE = [code for code, L in LANGS.items() if not L.get("hidden")]
+
+LOGO = (
+    '<svg width="32" height="22" viewBox="0 0 34 24" aria-hidden="true">'
+    '<path d="M10 2 L19 22 H1 Z" fill="none" stroke="#E9ECF5" stroke-width="1.8"/>'
+    '<path d="M15 11 L33 5" stroke="#8B7CFF" stroke-width="1.8"/>'
+    '<path d="M15.5 12.5 L33 12" stroke="#38D6E8" stroke-width="1.8"/>'
+    '<path d="M16 14 L33 19" stroke="#B7F34A" stroke-width="1.8"/></svg>'
+)
 
 FRONT = re.compile(r"\A<!--\s*\n(.*?)\n-->\s*\n", re.S)
+
+
+def langs_of(page: str) -> list[str]:
+    return PAGE_LANGS.get(page, VISIBLE)
 
 
 def url(lang: str, page: str) -> str:
@@ -77,7 +104,14 @@ def url(lang: str, page: str) -> str:
 
 
 def rel(from_lang: str, to_lang: str, page: str) -> str:
-    """Относительная ссылка между языковыми версиями, чтобы сайт работал и локально."""
+    """Относительная ссылка между страницами, чтобы сайт работал и локально.
+    Если страницы нет на нужном языке — ведём на её английскую версию, иначе на главную."""
+    if to_lang not in langs_of(page):
+        page_lang = "en" if "en" in langs_of(page) else None
+        if page_lang:
+            to_lang = page_lang
+        else:
+            page = "index"
     if from_lang == to_lang:
         return f"{page}.html" if page != "index" else "./"
     up = "../" if LANGS[from_lang]["dir"] else ""
@@ -101,27 +135,29 @@ def parse(path: pathlib.Path) -> tuple[dict, str]:
     return meta, text[m.end():].strip()
 
 
-def person_ld(lang: str) -> str:
+def org_ld(lang: str) -> str:
     L = LANGS[lang]
     data = {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
+        "@type": "ProfessionalService",
+        "name": BRAND,
         "url": url(lang, "index"),
-        "inLanguage": lang,
-        "mainEntity": {
+        "logo": f"{SITE}/favicon.svg",
+        "image": f"{SITE}/og.png",
+        "email": f"mailto:{EMAIL}",
+        "inLanguage": L["hreflang"],
+        "areaServed": ["RU", "Worldwide"],
+        "knowsAbout": [
+            "Data Engineering", "Data Warehouse", "Data Platform", "dbt", "Apache Kafka", "Apache Airflow",
+            "Greenplum", "ClickHouse", "PostgreSQL", "Snowflake", "RAG", "LLM", "Fraud detection data",
+        ],
+        "sameAs": [GITHUB],
+        "founder": {
             "@type": "Person",
-            "name": L["name"],
-            "alternateName": [LANGS[x]["name"] for x in LANGS if x != lang],
-            "jobTitle": L["job"],
-            "url": url(lang, "index"),
-            "email": f"mailto:{EMAIL}",
+            "name": L["founder"],
+            "alternateName": sorted({LANGS[x]["founder"] for x in VISIBLE if x != lang} | {"Andrey Kantsev", "Andrei Kantsev"}),
+            "jobTitle": L["role"],
             "sameAs": [GITHUB],
-            "address": {"@type": "PostalAddress", "addressLocality": "Yerevan", "addressCountry": "AM"},
-            "knowsLanguage": ["ru", "en", "ja"],
-            "knowsAbout": [
-                "Data Engineering", "Data Warehousing", "dbt", "Apache Kafka", "Apache Airflow",
-                "Greenplum", "ClickHouse", "PostgreSQL", "Snowflake", "Python", "SQL", "RAG", "LLM",
-            ],
         },
     }
     return json.dumps(data, ensure_ascii=False, indent=2)
@@ -133,40 +169,44 @@ def render(lang: str, page: str, meta: dict, body: str) -> str:
     e = html.escape
     title, desc = meta["title"], meta["description"]
     canonical = url(lang, page)
+    avail = langs_of(page)
 
     alternates = "\n".join(
-        f'  <link rel="alternate" hreflang="{code}" href="{url(code, page)}">' for code in LANGS
+        f'  <link rel="alternate" hreflang="{LANGS[c]["hreflang"]}" href="{url(c, page)}">' for c in avail
     ) + f'\n  <link rel="alternate" hreflang="x-default" href="{url(DEFAULT_LANG, page)}">'
     og_alt = "\n".join(
-        f'  <meta property="og:locale:alternate" content="{LANGS[c]["locale"]}">' for c in LANGS if c != lang
+        f'  <meta property="og:locale:alternate" content="{LANGS[c]["locale"]}">' for c in avail if c != lang
     )
     current_page = ' aria-current="page" class="active"'
     current_lang = ' aria-current="true" class="active"'
     nav = "\n".join(
         f'        <li><a href="{rel(lang, lang, p)}"{current_page if p == page else ""}>{L["nav"][p]}</a></li>'
-        for p in PAGES
+        for p in NAV
     )
     switch = "\n".join(
-        f'        <a href="{rel(lang, code, page)}" hreflang="{code}" lang="{code}" title="{LANGS[code]["title"]}"'
-        f'{current_lang if code == lang else ""} data-lang="{code}">{LANGS[code]["label"]}</a>'
+        f'        <a href="{rel(lang, code, page)}" hreflang="{LANGS[code]["hreflang"]}" lang="{LANGS[code]["html"]}" '
+        f'title="{LANGS[code]["title"]}"{current_lang if code == lang else ""} data-lang="{code}">{LANGS[code]["label"]}</a>'
         for code in LANGS
+        if not LANGS[code].get("hidden") or code in avail
     )
     scripts = "".join(f'\n  <script src="{up}{s}"></script>' for s in meta.get("scripts", "").split() if s)
-    ld = f'\n  <script type="application/ld+json">\n{person_ld(lang)}\n  </script>' if page == "index" else ""
+    ld = f'\n  <script type="application/ld+json">\n{org_ld(lang)}\n  </script>' if page == "index" else ""
+    robots = '\n  <meta name="robots" content="noindex, follow">' if meta.get("noindex") else ""
+    legal = f" · {e(L['legal'])}" if L["legal"] else ""
 
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{L["html"]}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
-  <meta name="author" content="{e(L["name"])}">
-  <meta name="theme-color" content="#0e1116">
+  <meta name="author" content="{BRAND}">
+  <meta name="theme-color" content="#07090F">{robots}
   <link rel="canonical" href="{canonical}">
 {alternates}
-  <meta property="og:type" content="{"profile" if page == "index" else "website"}">
-  <meta property="og:site_name" content="kancev.data">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{BRAND}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{canonical}">
@@ -177,16 +217,14 @@ def render(lang: str, page: str, meta: dict, body: str) -> str:
 {og_alt}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="{up}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}css/style.css">{ld}
 </head>
 <body>
   <a class="skip" href="#main">{L["skip"]}</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="{rel(lang, lang, "index")}">kancev<span>.</span>data</a>
+      <a class="logo" href="{rel(lang, lang, "index")}">{LOGO}{BRAND}</a>
       <button class="burger" aria-label="{L["menu"]}" aria-expanded="false">☰</button>
       <ul class="nav">
 {nav}
@@ -201,7 +239,9 @@ def render(lang: str, page: str, meta: dict, body: str) -> str:
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© <span id="year">{dt.date.today().year}</span> {e(L["name"])}</span>
+      <span>© <span id="year">{dt.date.today().year}</span> {BRAND}{legal}</span>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a href="{rel(lang, lang, "privacy")}">{L["privacy"]}</a>
       <span class="mono"><a href="{GITHUB}" target="_blank" rel="noopener">github.com/wishka</a></span>
     </div>
   </footer>
@@ -215,11 +255,12 @@ def sitemap() -> str:
     today = dt.date.today().isoformat()
     items = []
     for page in PAGES:
-        for lang in LANGS:
+        avail = langs_of(page)
+        for lang in avail:
             links = "\n".join(
-                f'    <xhtml:link rel="alternate" hreflang="{c}" href="{url(c, page)}"/>' for c in LANGS
+                f'    <xhtml:link rel="alternate" hreflang="{LANGS[c]["hreflang"]}" href="{url(c, page)}"/>' for c in avail
             )
-            prio = "1.0" if page == "index" else "0.8"
+            prio = "1.0" if page == "index" else ("0.3" if page == "privacy" else "0.8")
             items.append(
                 f"  <url>\n    <loc>{url(lang, page)}</loc>\n    <lastmod>{today}</lastmod>\n"
                 f"    <priority>{prio}</priority>\n{links}\n"
@@ -233,15 +274,15 @@ def sitemap() -> str:
 
 
 def robots() -> str:
-    return f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n"
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
 
 
 def build() -> dict[pathlib.Path, str]:
     out: dict[pathlib.Path, str] = {}
-    for lang, L in LANGS.items():
-        for page in PAGES:
+    for page in PAGES:
+        for lang in langs_of(page):
             meta, body = parse(SRC / lang / f"{page}.html")
-            out[ROOT / L["dir"] / f"{page}.html"] = render(lang, page, meta, body)
+            out[ROOT / LANGS[lang]["dir"] / f"{page}.html"] = render(lang, page, meta, body)
     out[ROOT / "sitemap.xml"] = sitemap()
     out[ROOT / "robots.txt"] = robots()
     return out

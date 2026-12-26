@@ -1,13 +1,13 @@
 <!--
-title: お問い合わせ — アンドレイ・カンツェフ
-description: シニアデータエンジニア、アンドレイ・カンツェフへのお問い合わせ：メール、電話、GitHub、またはフォームからのご相談。
+title: お問い合わせ — PrismX｜データ基盤の無料診断
+description: PrismXへのお問い合わせ：データ基盤の30分無料診断、DWH・ストリーミング・RAGプロジェクトのお見積もり。1営業日以内にご返信します。
 -->
 <main>
     <section class="hero" style="padding-bottom:24px">
       <div class="wrap">
         <p class="eyebrow">お問い合わせ</p>
-        <h1>データの課題を<em>ご相談</em>ください</h1>
-        <p class="lead"><span class="status-dot"></span>プロジェクトのご依頼・採用のご相談を受け付けています。通常1日以内に返信します（エレバン、UTC+4・日本との時差5時間）。</p>
+        <h1>課題をお聞かせください</h1>
+        <p class="lead" style="margin-top:24px"><span class="status-dot"></span>新規プロジェクトを受け付けています。1営業日以内にご返信し、無料診断の日程をご提案します。</p>
       </div>
     </section>
 
@@ -34,41 +34,76 @@ description: シニアデータエンジニア、アンドレイ・カンツェ�
           </li>
           <li>
             <div class="row">
-              <span><span class="k">所在地</span><br><span class="v">アルメニア・エレバン</span></span>
-              <span class="mono muted" style="font-size:13px">移住可 · リモート可</span>
+              <span><span class="k">所在地</span><br><span class="v">エレバン · リモート対応</span></span>
+              <span class="mono muted" style="font-size:13px">RU · EN</span>
             </div>
           </li>
         </ul>
 
-        <div class="card reveal">
-          <h3 style="margin-bottom:16px">ご相談フォーム</h3>
-          <form id="contact-form">
-            <label>お名前
-              <input name="name" required placeholder="お名前・会社名">
+        <div class="card reveal" id="lead-card">
+          <h3 style="margin-bottom:16px">1分でご相談</h3>
+          <form id="contact-form" novalidate>
+            <fieldset class="opts">
+              <legend>ご相談の種類</legend>
+              <label class="opt"><input type="radio" name="type" value="Бесплатный разбор / аудит" data-key="audit" checked><span>診断・監査</span></label>
+              <label class="opt"><input type="radio" name="type" value="Платформа под ключ" data-key="project"><span>データ基盤の一括構築</span></label>
+              <label class="opt"><input type="radio" name="type" value="Данные для AI" data-key="ai"><span>AI向けデータ / RAG</span></label>
+              <label class="opt"><input type="radio" name="type" value="Сопровождение" data-key="support"><span>運用サポート</span></label>
+              <label class="opt"><input type="radio" name="type" value="Усиление команды" data-key="team"><span>チーム増強</span></label>
+              <label class="opt"><input type="radio" name="type" value="Хочу в команду PrismX" data-key="join"><span>チームに参加</span></label>
+              <label class="opt"><input type="radio" name="type" value="Другое" data-key="other"><span>その他</span></label>
+            </fieldset>
+            <label>課題
+              <textarea name="message" required maxlength="3000" placeholder="どのようなデータを、どこから、どう扱いたいか、希望時期などを簡単に"></textarea>
             </label>
-            <label>ご連絡先
-              <input name="contact" required placeholder="メール・Telegram・電話番号">
-            </label>
-            <label>ご相談の種類
-              <select name="type" id="type">
-                <option value="Аудит данных" data-key="audit">データ基盤の診断</option>
-                <option value="Пайплайн под ключ" data-key="project">パイプライン一括構築</option>
-                <option value="Инженер в команду" data-key="team">チームへの参画</option>
-                <option value="Вакансия / найм" data-key="hire">採用のご相談</option>
-                <option value="Другое" data-key="other">その他</option>
-              </select>
-            </label>
-            <label>ご相談内容
-              <textarea name="message" required placeholder="データの種類と出どころ、実現したいこと、希望時期など"></textarea>
-            </label>
-            <!-- honeypot: hidden from people, only bots fill it in -->
+            <div class="brief-row">
+              <label>お名前
+                <input name="name" autocomplete="name" maxlength="120" placeholder="任意">
+              </label>
+              <label>ご連絡先
+                <input name="contact" required autocomplete="email" maxlength="160" placeholder="メール、@telegram または電話番号">
+              </label>
+            </div>
+            <fieldset class="opts">
+              <legend>ご希望の連絡方法</legend>
+              <label class="opt sm"><input type="radio" name="channel" value="Любой" checked><span>指定なし</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Почта"><span>メール</span></label>
+              <label class="opt sm"><input type="radio" name="channel" value="Звонок"><span>電話</span></label>
+            </fieldset>
+            <details class="more">
+              <summary>時期とご予算（お決まりの場合）</summary>
+              <div class="brief-row">
+                <label>時期
+                  <select name="when">
+                  <option value="">指定なし</option>
+                  <option value="Как можно скорее">できるだけ早く</option>
+                  <option value="В течение месяца">1か月以内</option>
+                  <option value="В течение квартала">今四半期中</option>
+                  <option value="Пока присматриваемся">情報収集中</option>
+                  </select>
+                </label>
+                <label>ご予算
+                  <select name="budget">
+                  <option value="">未定</option>
+                  <option value="до $10k">1万ドル未満</option>
+                  <option value="$10k – 30k">1万〜3万ドル</option>
+                  <option value="$30k – 100k">3万〜10万ドル</option>
+                  <option value="больше $100k">10万ドル以上</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+            <!-- honeypot: поле скрыто от людей, его заполняют только боты -->
             <label class="hp" aria-hidden="true">Website
               <input name="website" tabindex="-1" autocomplete="off">
             </label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>このフォームの情報を、ご相談への回答のために個人事業主 [氏名]（アルメニア共和国）が取り扱うこと（Telegram経由での転送を含む）に同意します。詳細は<a href="../en/privacy.html">プライバシーポリシー（英語）</a>をご覧ください。</span></label>
             <button class="btn primary" type="submit" id="submit-btn">送信する →</button>
-            <p class="form-status muted" id="form-status" role="status" aria-live="polite">送信内容はすぐに私のTelegramに届きます。</p>
+            <p class="form-status muted" id="form-status" role="status" aria-live="polite">1営業日以内にご返信します。課題の下書きはお使いのブラウザに保存され、連絡先は保存されません。</p>
           </form>
         </div>
       </div>
     </section>
-  </main>
+</main>

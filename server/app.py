@@ -2,11 +2,13 @@
 
 Один процесс на стандартной библиотеке:
   * раздаёт собранный статический сайт из PUBLIC_DIR (по умолчанию ./public);
-  * POST /api/lead — та же функция заявок, что и на Vercel (api/lead.py без изменений);
+  * POST /api/lead — заявка из формы → Telegram (api/lead.py); заявки не сохраняются;
   * GET /healthz — проверка живости.
 
+В журнал не пишем IP-адреса и строку запроса.
+
 Перед ним стоит nginx платформы (TLS, сжатие), поэтому здесь только HTTP на PORT (8080).
-Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) CANONICAL_HOST, ALLOWED_ORIGINS, PORT, PUBLIC_DIR.
+Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) CANONICAL_HOST, PORT, PUBLIC_DIR.
 """
 
 from __future__ import annotations
@@ -24,9 +26,9 @@ for candidate in (HERE, HERE.parent / "api"):  # в контейнере lead.py
 import lead  # noqa: E402
 
 PUBLIC_DIR = pathlib.Path(os.environ.get("PUBLIC_DIR", HERE / "public")).resolve()
-API_PATH = "/api/lead"
 # Основной домен: на него 301-переадресуются www.* и технический *.twc1.net.
 # Другие имена (внутренние проверки платформы, localhost) не трогаем — так не будет петли.
+API_PATH = "/api/lead"
 CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip().lower()
 
 CACHE = {
@@ -37,6 +39,7 @@ CACHE = {
     ".js": "public, max-age=3600",
     ".png": "public, max-age=86400",
     ".svg": "public, max-age=86400",
+    ".woff2": "public, max-age=31536000, immutable",
 }
 
 
@@ -45,7 +48,8 @@ class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
 
     server_version = "kancev-site"
     sys_version = ""
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".svg": "image/svg+xml"}
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".svg": "image/svg+xml",
+                      ".woff2": "font/woff2"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
@@ -130,8 +134,13 @@ class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
             return
         super().send_error(code, message, explain)
 
-    def log_message(self, fmt, *args) -> None:  # в stdout — его показывают логи платформы
-        sys.stdout.write(f"{self.address_string()} {fmt % args}\n")
+    def log_message(self, fmt, *args) -> None:
+        """Журнал в stdout без IP-адреса и без строки запроса (?…): только метод, путь и код ответа."""
+        if self.command and getattr(self, "path", None) is not None:
+            code = args[1] if len(args) > 1 else "-"
+            sys.stdout.write(f"{self.command} {self._route()} {code}\n")
+        else:
+            sys.stdout.write("request error\n")
 
 
 def main() -> None:

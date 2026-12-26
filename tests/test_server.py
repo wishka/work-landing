@@ -32,7 +32,7 @@ def req(port, method, path, body=None, headers=None):
 
 
 def test_pages(port):
-    for path in ["/", "/projects.html", "/en/", "/ja/contacts.html", "/sitemap.xml", "/css/style.css"]:
+    for path in ["/", "/projects.html", "/en/", "/ja/contacts.html", "/ko/", "/zh/pricing.html", "/privacy.html", "/en/privacy.html", "/hy/privacy.html", "/sitemap.xml", "/css/style.css"]:
         status, headers, body = req(port, "GET", path)
         assert status == 200, path
         assert "Cache-Control" in headers
@@ -54,16 +54,34 @@ def test_health(port):
     assert req(port, "GET", "/healthz")[0] == 200
 
 
-def test_lead_routes(port, monkeypatch):
+def test_lead_routes(port, monkeypatch, capsys):
     sent = []
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
     monkeypatch.setattr(app.lead, "send_telegram", lambda text, token, chat: sent.append(text))
-    body = json.dumps({"name": "Иван", "contact": "@ivan", "type": "x", "message": "привет", "lang": "en"}).encode()
+    body = json.dumps({"name": "Иван", "contact": "@ivan", "type": "x", "message": "привет, нужна витрина",
+                       "lang": "en", "consent": "yes"}).encode()
     status, _, data = req(port, "POST", "/api/lead", body, {"Content-Type": "application/json"})
     assert status == 200 and json.loads(data)["ok"] and "привет" in sent[0] and "en" in sent[0]
+    assert "@ivan" not in capsys.readouterr().out  # содержимое заявки в журнал не попадает
+    no_consent = json.dumps({"contact": "@ivan", "message": "привет, нужна витрина"}).encode()
+    assert req(port, "POST", "/api/lead", no_consent, {"Content-Type": "application/json"})[0] == 422
     assert req(port, "GET", "/api/lead")[0] == 405
     assert req(port, "POST", "/index.html", b"{}")[0] == 405
+
+
+def test_fonts_are_local(port):
+    status, headers, _ = req(port, "GET", "/fonts/inter.woff2")
+    assert status == 200 and {k.lower(): v for k, v in headers.items()}["content-type"] == "font/woff2"
+    for page in ["index.html", "ko/index.html", "contacts.html"]:
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert "googleapis" not in html and "gstatic" not in html, page
+
+
+def test_log_has_no_ip(port, capsys):
+    req(port, "GET", "/projects.html?utm=x")
+    out = capsys.readouterr().out
+    assert "127.0.0.1" not in out and "utm" not in out
 
 
 def test_canonical_host_redirects(port, monkeypatch):

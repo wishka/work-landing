@@ -1,7 +1,8 @@
-"""Vercel Function: заявка с сайта → сообщение в Telegram.
+"""Заявка с сайта → сообщение в Telegram. Работает внутри server/app.py (Timeweb) и как Vercel Function.
 
-POST /api/lead  JSON {name, contact, type, message, website, started_at}
-Переменные окружения в Vercel: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) ALLOWED_ORIGINS.
+POST /api/lead  JSON {name, contact, channel, type, when, budget, message, consent, lang, website, started_at}
+Переменные окружения: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, (опц.) ALLOWED_ORIGINS.
+Заявку не сохраняем: сервер только пересылает её и сразу забывает.
 Только стандартная библиотека — без зависимостей и холодного старта на установку пакетов.
 """
 
@@ -16,7 +17,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler
 
 MAX_BODY = 16 * 1024
-LIMITS = {"name": 120, "contact": 160, "type": 60, "message": 3000, "lang": 5}
+LIMITS = {"name": 120, "contact": 160, "channel": 40, "type": 80, "when": 60, "budget": 60, "message": 3000, "lang": 5}
 MIN_FILL_SECONDS = 3  # боты отправляют форму мгновенно
 
 
@@ -42,9 +43,12 @@ def validate(data: dict, now: float | None = None) -> dict:
         if len(value) > limit:
             raise ValidationError(f"{field}: слишком длинно")
         clean[field] = value
-    for required in ("name", "contact", "message"):
+    for required in ("contact", "message"):
         if not clean[required]:
             raise ValidationError(f"{required}: заполните поле")
+    # согласие на обработку персональных данных: без него заявку не принимаем
+    if data.get("consent") not in ("yes", "on", True):
+        raise ValidationError("consent: нужно согласие на обработку персональных данных")
     return clean
 
 
@@ -52,10 +56,11 @@ def render(lead: dict) -> str:
     e = html.escape
     return (
         "<b>Новая заявка с сайта</b>\n"
-        f"<b>Формат:</b> {e(lead['type'] or '—')}\n"
-        f"<b>Язык сайта:</b> {e(lead['lang'] or 'ru')}\n"
-        f"<b>Имя:</b> {e(lead['name'])}\n"
-        f"<b>Контакт:</b> {e(lead['contact'])}\n\n"
+        f"<b>Что нужно:</b> {e(lead['type'] or '—')}\n"
+        f"<b>Сроки:</b> {e(lead['when'] or '—')} · <b>Бюджет:</b> {e(lead['budget'] or '—')}\n"
+        f"<b>Имя:</b> {e(lead['name'] or '—')}\n"
+        f"<b>Контакт:</b> {e(lead['contact'])} ({e(lead['channel'] or 'любой')})\n"
+        f"<b>Язык сайта:</b> {e(lead['lang'] or 'ru')}\n\n"
         f"{e(lead['message'])}"
     )
 

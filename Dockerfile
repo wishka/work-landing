@@ -18,8 +18,12 @@ COPY server/app.py api/lead.py ./
 COPY *.html robots.txt sitemap.xml favicon.svg og.png ./public/
 COPY css ./public/css
 COPY js ./public/js
+COPY fonts ./public/fonts
 COPY en ./public/en
 COPY ja ./public/ja
+COPY ko ./public/ko
+COPY zh ./public/zh
+COPY hy ./public/hy
 
 USER nobody
 EXPOSE 8080

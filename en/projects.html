@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects — Andrew Kancev, Data Engineer</title>
-  <meta name="description" content="Data engineering projects by Andrew Kancev: an AI financial analytics platform, real-time bank fraud detection, escrow payments and an open MOEX data warehouse on dbt and Snowflake.">
-  <meta name="author" content="Andrew Kancev">
-  <meta name="theme-color" content="#0e1116">
+  <title>Case studies — PrismX | data platforms for banks, payments and AI</title>
+  <meta name="description" content="PrismX case studies: an AI financial analytics platform for a bank, real-time fraud detection, escrow payments and an open Moscow Exchange data warehouse on dbt and Snowflake.">
+  <meta name="author" content="PrismX">
+  <meta name="theme-color" content="#07090F">
   <link rel="canonical" href="https://prismx.ru/en/projects.html">
   <link rel="alternate" hreflang="ru" href="https://prismx.ru/projects.html">
   <link rel="alternate" hreflang="en" href="https://prismx.ru/en/projects.html">
   <link rel="alternate" hreflang="ja" href="https://prismx.ru/ja/projects.html">
+  <link rel="alternate" hreflang="ko" href="https://prismx.ru/ko/projects.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://prismx.ru/zh/projects.html">
   <link rel="alternate" hreflang="x-default" href="https://prismx.ru/projects.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="kancev.data">
-  <meta property="og:title" content="Projects — Andrew Kancev, Data Engineer">
-  <meta property="og:description" content="Data engineering projects by Andrew Kancev: an AI financial analytics platform, real-time bank fraud detection, escrow payments and an open MOEX data warehouse on dbt and Snowflake.">
+  <meta property="og:site_name" content="PrismX">
+  <meta property="og:title" content="Case studies — PrismX | data platforms for banks, payments and AI">
+  <meta property="og:description" content="PrismX case studies: an AI financial analytics platform for a bank, real-time fraud detection, escrow payments and an open Moscow Exchange data warehouse on dbt and Snowflake.">
   <meta property="og:url" content="https://prismx.ru/en/projects.html">
   <meta property="og:image" content="https://prismx.ru/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,22 +25,22 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="./">kancev<span>.</span>data</a>
+      <a class="logo" href="./"><svg width="32" height="22" viewBox="0 0 34 24" aria-hidden="true"><path d="M10 2 L19 22 H1 Z" fill="none" stroke="#E9ECF5" stroke-width="1.8"/><path d="M15 11 L33 5" stroke="#8B7CFF" stroke-width="1.8"/><path d="M15.5 12.5 L33 12" stroke="#38D6E8" stroke-width="1.8"/><path d="M16 14 L33 19" stroke="#B7F34A" stroke-width="1.8"/></svg>PrismX</a>
       <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
       <ul class="nav">
-        <li><a href="./">About</a></li>
-        <li><a href="projects.html" aria-current="page" class="active">Projects</a></li>
+        <li><a href="./">Home</a></li>
+        <li><a href="projects.html" aria-current="page" class="active">Case studies</a></li>
         <li><a href="demo.html">Demo</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contacts.html">Contact</a></li>
@@ -47,6 +49,8 @@
         <a href="../projects.html" hreflang="ru" lang="ru" title="Русский" data-lang="ru">RU</a>
         <a href="projects.html" hreflang="en" lang="en" title="English" aria-current="true" class="active" data-lang="en">EN</a>
         <a href="../ja/projects.html" hreflang="ja" lang="ja" title="日本語" data-lang="ja">JA</a>
+        <a href="../ko/projects.html" hreflang="ko" lang="ko" title="한국어" data-lang="ko">KO</a>
+        <a href="../zh/projects.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lang="zh">ZH</a>
       </nav>
     </div>
   </header>
@@ -54,9 +58,9 @@
 <main id="main">
     <section class="hero" style="padding-bottom:24px">
       <div class="wrap">
-        <p class="eyebrow">Projects</p>
+        <p class="eyebrow">Case studies</p>
         <h1>Production systems, not <em>toy projects</em></h1>
-        <p class="lead">Platforms that handle real money and sensitive customer data. Client names are withheld under NDA.</p>
+        <p class="lead">Platforms that handle real money and sensitive customer data. Projects by the PrismX team and its founder; client names are withheld under NDA.</p>
       </div>
     </section>
 
@@ -135,7 +139,7 @@
           </article>
 
           <article class="card project reveal" data-tags="dwh">
-            <div class="meta"><span class="client">Personal project</span><span>2026</span></div>
+            <div class="meta"><span class="client">Open-source project</span><span>2026</span></div>
             <h3>MOEX DWH — market data &amp; news warehouse</h3>
             <p class="muted">An open-source project: every trading day, Moscow Exchange prices, dividends and news flow from the API all the way to a dashboard.</p>
             <ul>
@@ -159,7 +163,7 @@
         <div class="card reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
           <div>
             <h3>Have a similar challenge?</h3>
-            <p>Tell me what data you have and what needs to happen to it — I'll reply with an estimate.</p>
+            <p>Tell us what data you have and what needs to happen to it — we'll reply with an estimate.</p>
           </div>
           <a class="btn primary" href="contacts.html">Get in touch →</a>
         </div>
@@ -169,7 +173,9 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© <span id="year">2026</span> Andrew Kancev</span>
+      <span>© <span id="year">2026</span> PrismX · Sole proprietor [FULL NAME], Armenia · TIN [number]</span>
+      <a href="mailto:roucke013@gmail.com">roucke013@gmail.com</a>
+      <a href="privacy.html">Privacy policy</a>
       <span class="mono"><a href="https://github.com/wishka" target="_blank" rel="noopener">github.com/wishka</a></span>
     </div>
   </footer>

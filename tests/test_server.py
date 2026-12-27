@@ -32,7 +32,7 @@ def req(port, method, path, body=None, headers=None):
 
 
 def test_pages(port):
-    for path in ["/", "/projects.html", "/en/", "/ja/contacts.html", "/ko/", "/zh/pricing.html", "/privacy.html", "/en/privacy.html", "/hy/privacy.html", "/sitemap.xml", "/css/style.css"]:
+    for path in ["/", "/projects.html", "/en/", "/ja/contacts.html", "/ko/", "/zh/pricing.html", "/privacy.html", "/en/privacy.html", "/hy/privacy.html", "/contract.html", "/zh/contract.html", "/hy/contract.html", "/sitemap.xml", "/css/style.css"]:
         status, headers, body = req(port, "GET", path)
         assert status == 200, path
         assert "Cache-Control" in headers

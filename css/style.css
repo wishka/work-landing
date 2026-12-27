@@ -462,8 +462,8 @@ h1 em { color: var(--accent); }
 .steps > div:nth-child(2) .n { color: var(--p2); } .steps > div:nth-child(3) .n { color: var(--p3); } .steps > div:nth-child(4) .n { color: var(--text); }
 .steps b { font-weight: 600; }
 .steps p { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.founder-photo { width: 112px; height: 112px; border-radius: 50%; background: var(--line); display: grid; place-items: center; color: var(--muted-2); font-size: 12px; overflow: hidden; }
-.founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+.founder-photo { width: 132px; height: 132px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--p1), var(--p2), var(--p3)); flex: 0 0 auto; }
+.founder-photo picture, .founder-photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--line); }
 .cta-box { border: 1px solid var(--line-2); border-radius: 20px; background: var(--card); padding: 56px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: center; }
 .cta-box h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.2; max-width: 22ch; }
 .cta-box p { color: var(--muted); margin-top: 12px; }
@@ -531,3 +531,35 @@ input.invalid, textarea.invalid { border-color: var(--warn); }
 /* армянский: в наших шрифтах нет армянского алфавита — системные шрифты */
 :lang(hy) body, body:lang(hy) { font-family: "Noto Sans Armenian", "Arial", system-ui, sans-serif; }
 :lang(hy) h1, :lang(hy) h2, :lang(hy) h3 { font-family: "Noto Sans Armenian", "Arial", system-ui, sans-serif; letter-spacing: 0; line-height: 1.25; font-weight: 700; }
+
+/* шаблон договора */
+.doc-note { margin-top: 16px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding: 8px 14px; max-width: 70ch; }
+.contract .doc-head { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.contract .doc-head b { font-family: var(--disp); font-size: 16px; color: var(--text); }
+.contract .cl { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 4px; }
+.contract h2.annex { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.table-scroll { overflow-x: auto; margin: 14px 0 18px; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc-table th, .doc-table td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.doc-table thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.doc-table tbody th { width: 34%; color: var(--muted); font-weight: 500; }
+.contract .sign { margin-top: 18px; font-family: var(--mono); font-size: 13px; }
+
+@media print {
+  @page { margin: 18mm 16mm; }
+  body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+  .site-header, .site-footer, .skip, [data-print], .lang-hint { display: none !important; }
+  .site-header::after { display: none !important; }
+  .hero { display: none !important; }
+  .contract .doc-head { text-align: center; margin-bottom: 14pt; }
+  .contract .doc-head b { font-size: 16pt; }
+  section { padding: 0 !important; } .wrap { max-width: none !important; padding: 0 !important; }
+  .legal, .legal p, .legal li, .legal h2, .contract .doc-head, .contract .doc-head b { color: #000 !important; }
+  .legal h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; }
+  .legal p { margin: 0 0 5pt; break-inside: avoid; }
+  .contract .cl { color: #000; }
+  .contract h2.annex { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+  .doc-table th, .doc-table td { border-color: #888; color: #000 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #000; text-decoration: none; }
+}

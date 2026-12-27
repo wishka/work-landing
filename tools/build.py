@@ -31,8 +31,11 @@ LEGAL = "ИП [ФИО], Армения · ИНН (ՀՎՀՀ) [номер]"
 LEGAL_EN = "Sole proprietor [FULL NAME], Armenia · TIN [number]"
 LEGAL_HY = "Անհատ ձեռնարկատեր [ԱՆՈՒՆ ԱԶԳԱՆՈՒՆ], Հայաստան · ՀՎՀՀ [համար]"
 NAV = ["index", "projects", "demo", "pricing", "contacts"]
-PAGES = NAV + ["privacy"]
-PAGE_LANGS = {"privacy": ["ru", "en", "hy"]}  # политика конфиденциальности: русская, английская, армянская
+PAGES = NAV + ["privacy", "contract"]
+PAGE_LANGS = {
+    "privacy": ["ru", "en", "hy"],  # политика конфиденциальности: русская, английская, армянская
+    "contract": ["ru", "en", "ja", "ko", "zh", "hy"],  # шаблон договора — на всех языках
+}
 DEFAULT_LANG = "ru"
 
 LANGS = {
@@ -41,35 +44,35 @@ LANGS = {
         "founder": "Андрей Канцев", "role": "Основатель, ведущий архитектор данных",
         "nav": {"index": "Главная", "projects": "Кейсы", "demo": "Демо", "pricing": "Цены", "contacts": "Контакты"},
         "menu": "Меню", "switch": "Язык", "skip": "Перейти к содержанию",
-        "privacy": "Политика конфиденциальности", "legal": LEGAL,
+        "privacy": "Политика конфиденциальности", "contract": "Договор (шаблон)", "legal": LEGAL,
     },
     "en": {
         "dir": "en/", "label": "EN", "title": "English", "html": "en", "hreflang": "en", "locale": "en_US",
         "founder": "Andrew Kancev", "role": "Founder, lead data architect",
         "nav": {"index": "Home", "projects": "Case studies", "demo": "Demo", "pricing": "Pricing", "contacts": "Contact"},
         "menu": "Menu", "switch": "Language", "skip": "Skip to content",
-        "privacy": "Privacy policy", "legal": LEGAL_EN,
+        "privacy": "Privacy policy", "contract": "Service agreement", "legal": LEGAL_EN,
     },
     "ja": {
         "dir": "ja/", "label": "JA", "title": "日本語", "html": "ja", "hreflang": "ja", "locale": "ja_JP",
         "founder": "アンドレイ・カンツェフ", "role": "創業者・リードデータアーキテクト",
         "nav": {"index": "ホーム", "projects": "事例", "demo": "デモ", "pricing": "料金", "contacts": "お問い合わせ"},
         "menu": "メニュー", "switch": "言語", "skip": "本文へスキップ",
-        "privacy": "プライバシーポリシー（英語）", "legal": LEGAL_EN,
+        "privacy": "プライバシーポリシー（英語）", "contract": "業務委託契約書", "legal": LEGAL_EN,
     },
     "ko": {
         "dir": "ko/", "label": "KO", "title": "한국어", "html": "ko", "hreflang": "ko", "locale": "ko_KR",
         "founder": "안드레이 칸체프", "role": "창업자 · 리드 데이터 아키텍트",
         "nav": {"index": "홈", "projects": "사례", "demo": "데모", "pricing": "요금", "contacts": "문의"},
         "menu": "메뉴", "switch": "언어", "skip": "본문으로 건너뛰기",
-        "privacy": "개인정보 처리방침(영문)", "legal": LEGAL_EN,
+        "privacy": "개인정보 처리방침(영문)", "contract": "용역 계약서", "legal": LEGAL_EN,
     },
     "zh": {
         "dir": "zh/", "label": "ZH", "title": "简体中文", "html": "zh-Hans", "hreflang": "zh-Hans", "locale": "zh_CN",
         "founder": "安德烈·坎采夫", "role": "创始人 · 首席数据架构师",
         "nav": {"index": "首页", "projects": "案例", "demo": "演示", "pricing": "价格", "contacts": "联系"},
         "menu": "菜单", "switch": "语言", "skip": "跳到正文",
-        "privacy": "隐私政策（英文）", "legal": LEGAL_EN,
+        "privacy": "隐私政策（英文）", "contract": "服务合同", "legal": LEGAL_EN,
     },
     # Армянский — только для политики конфиденциальности: в общем переключателе языков его нет
     "hy": {
@@ -77,7 +80,7 @@ LANGS = {
         "founder": "Անդրեյ Կանցև", "role": "Հիմնադիր, տվյալների առաջատար ճարտարապետ",
         "nav": {"index": "Գլխավոր", "projects": "Նախագծեր", "demo": "Դեմո", "pricing": "Գներ", "contacts": "Կապ"},
         "menu": "Ընտրացանկ", "switch": "Լեզու", "skip": "Անցնել բովանդակությանը",
-        "privacy": "Գաղտնիության քաղաքականություն", "legal": LEGAL_HY, "hidden": True,
+        "privacy": "Գաղտնիության քաղաքականություն", "contract": "Պայմանագրի ձևանմուշ", "legal": LEGAL_HY, "hidden": True,
     },
 }
 VISIBLE = [code for code, L in LANGS.items() if not L.get("hidden")]
@@ -157,6 +160,7 @@ def org_ld(lang: str) -> str:
             "name": L["founder"],
             "alternateName": sorted({LANGS[x]["founder"] for x in VISIBLE if x != lang} | {"Andrey Kantsev", "Andrei Kantsev"}),
             "jobTitle": L["role"],
+            "image": f"{SITE}/img/founder.jpg",
             "sameAs": [GITHUB],
         },
     }
@@ -242,6 +246,7 @@ def render(lang: str, page: str, meta: dict, body: str) -> str:
       <span>© <span id="year">{dt.date.today().year}</span> {BRAND}{legal}</span>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="{rel(lang, lang, "privacy")}">{L["privacy"]}</a>
+      <a href="{rel(lang, lang, "contract")}">{L["contract"]}</a>
       <span class="mono"><a href="{GITHUB}" target="_blank" rel="noopener">github.com/wishka</a></span>
     </div>
   </footer>
@@ -260,7 +265,7 @@ def sitemap() -> str:
             links = "\n".join(
                 f'    <xhtml:link rel="alternate" hreflang="{LANGS[c]["hreflang"]}" href="{url(c, page)}"/>' for c in avail
             )
-            prio = "1.0" if page == "index" else ("0.3" if page == "privacy" else "0.8")
+            prio = "1.0" if page == "index" else ("0.3" if page in ("privacy", "contract") else "0.8")
             items.append(
                 f"  <url>\n    <loc>{url(lang, page)}</loc>\n    <lastmod>{today}</lastmod>\n"
                 f"    <priority>{prio}</priority>\n{links}\n"

@@ -256,6 +256,9 @@
     });
   }
 
+  // Кнопка «Сохранить в PDF / распечатать» на странице договора
+  document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
+
   const y = document.querySelector("#year");
   if (y) y.textContent = new Date().getFullYear();
 })();

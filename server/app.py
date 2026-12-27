@@ -39,6 +39,8 @@ CACHE = {
     ".js": "public, max-age=3600",
     ".png": "public, max-age=86400",
     ".svg": "public, max-age=86400",
+    ".jpg": "public, max-age=86400",
+    ".webp": "public, max-age=86400",
     ".woff2": "public, max-age=31536000, immutable",
 }
 
@@ -49,7 +51,8 @@ class SiteHandler(lead.handler, SimpleHTTPRequestHandler):
     server_version = "kancev-site"
     sys_version = ""
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".svg": "image/svg+xml",
-                      ".woff2": "font/woff2"}
+                      ".woff2": "font/woff2",
+                      ".webp": "image/webp"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(PUBLIC_DIR), **kwargs)
